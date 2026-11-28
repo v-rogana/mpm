@@ -1,0 +1,70 @@
+---
+import { ArrowUpRight, FileText, FolderOpen, Presentation } from '@lucide/astro';
+import { emailCom } from '../config';
+import { fontes } from '../data/fontes';
+import Confirmar from './Confirmar.astro';
+
+const materiais = [
+  { fonte: fontes.cartilha, icone: FileText, descricao: 'Para a comunidade escolar. PDF, 28 páginas.' },
+  { fonte: fontes['campanha-apresentacao'], icone: Presentation, descricao: 'Por que BH precisa de uma Secretaria da Mulher. PDF.' },
+  { fonte: fontes.relatorios, icone: FolderOpen, descricao: 'O que o MPM fez a cada mês. Pasta no Google Drive.' },
+];
+---
+
+<section id="projetos" class="moldura py-16 sm:py-24" aria-labelledby="projetos-titulo">
+  <h2 id="projetos-titulo" class="text-4xl font-extrabold tracking-tight text-uva sm:text-5xl">Projetos</h2>
+
+  <div class="mt-10 grid gap-6 md:grid-cols-2">
+    <article class="flex flex-col rounded-3xl border-2 border-uva p-6 sm:p-8">
+      <p class="font-bold text-orquidea-escura">Geração de emprego e renda</p>
+      <h3 class="mt-1 text-3xl font-extrabold text-uva">Elas Fazem Acontecer</h3>
+      <p class="mt-3 max-w-[52ch]">
+        Projeto do MPM para fortalecer mulheres no trabalho e na renda. A inscrição é feita por formulário on-line.
+      </p>
+      <Confirmar id="elas-fazem-acontecer" />
+      <div class="mt-auto pt-6">
+        <a class="botao botao-escuro" href={fontes['elas-inscricao'].url}>
+          Fazer inscrição no programa
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+      </div>
+    </article>
+
+    <article class="flex flex-col rounded-3xl border-2 border-uva p-6 sm:p-8">
+      <p class="font-bold text-orquidea-escura">Cuidado com meninas e jovens</p>
+      <h3 class="mt-1 text-3xl font-extrabold text-uva">Pé na Escola</h3>
+      <p class="mt-3 max-w-[52ch]">
+        Oficinas e palestras com foco na comunidade escolar, para que meninas e jovens cresçam em escolas mais seguras e
+        sem machismo.
+      </p>
+      <Confirmar id="pe-na-escola" />
+      <div class="mt-auto pt-6">
+        <a class="botao botao-escuro" href={emailCom('Convite para o projeto Pé na Escola')}>
+          Convidar o MPM para minha escola
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <h3 class="mt-14 text-2xl font-bold text-uva">Materiais do MPM</h3>
+  <ul class="mt-5 grid gap-4 md:grid-cols-3">
+    {
+      materiais.map(({ fonte, icone: Icone, descricao }) => (
+        <li>
+          <a
+            href={fonte.url}
+            class="group flex h-full gap-4 rounded-2xl bg-lilas-claro p-5 text-tinta no-underline ring-1 ring-linha hover:bg-lilas"
+          >
+            <Icone size={28} stroke-width={1.75} aria-hidden="true" class="shrink-0 text-orquidea-escura" />
+            <span>
+              <span class="block font-bold text-uva underline decoration-transparent group-hover:decoration-current">
+                {fonte.nome}
+              </span>
+              <span class="mt-1 block text-[0.95rem]">{descricao}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,0 +1,60 @@
+---
+import Fonte from './Fonte.astro';
+import Confirmar from './Confirmar.astro';
+---
+
+<section id="quem-somos" class="moldura py-16 sm:py-24" aria-labelledby="quem-somos-titulo">
+  <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+    <h2 id="quem-somos-titulo" class="text-4xl font-extrabold tracking-tight text-uva sm:text-5xl">Quem somos</h2>
+
+    <div class="max-w-[62ch] space-y-5 text-lg">
+      <p class="text-xl font-bold text-uva sm:text-2xl sm:leading-snug">
+        Somos um movimento de mulheres que luta pela garantia dos nossos direitos.
+      </p>
+      <p>
+        Divididas em quatro eixos de atuação, estamos comprometidas com a defesa de um mundo sem violências, em que meninas
+        e mulheres estejam fortalecidas econômica e socialmente.
+      </p>
+      <p>
+        O Movimento Popular da Mulher atua em BH e região metropolitana e funciona como uma alternativa para ampliar a
+        defesa de direitos de meninas e mulheres na cidade e para nos aproximarmos das mulheres que vivem violações de
+        direitos.
+      </p>
+      <Fonte id="ig-faca-parte" />
+    </div>
+  </div>
+
+  <div class="mt-14 grid gap-8 border-t border-linha pt-10 md:grid-cols-2">
+    <div>
+      <h3 class="text-2xl font-bold text-uva">Onde levamos a nossa voz</h3>
+      <ul class="mt-4 space-y-4">
+        <li>
+          <p class="font-bold">Conselho Municipal dos Direitos da Mulher de BH</p>
+          <p>Participamos das reuniões que discutem orçamento para mulheres e a agenda de enfrentamento à violência.</p>
+          <Fonte id="ig-conselho" class="mt-1" />
+        </li>
+        <li>
+          <p class="font-bold">COMPIR-BH</p>
+          <p>Nossas conselheiras representam o MPM em defesa de uma BH mais atenta às desigualdades raciais.</p>
+          <Fonte id="ig-novembro-negro" class="mt-1" />
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-2xl font-bold text-uva">Diretoria</h3>
+      <ul class="mt-4 divide-y divide-linha border-y border-linha">
+        <li class="py-3">
+          <p class="font-bold">Laura Farias</p>
+          <p>Presidenta</p>
+          <Fonte id="cmbh-2025-11" class="mt-1" />
+        </li>
+        <li class="py-3">
+          <p class="font-bold">Ciano Pina Vaz</p>
+          <p>Segunda secretária</p>
+        </li>
+      </ul>
+      <Confirmar id="diretoria" />
+    </div>
+  </div>
+</section>

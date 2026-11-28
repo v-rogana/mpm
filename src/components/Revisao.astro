@@ -1,0 +1,49 @@
+---
+/** Lista de tudo o que falta confirmar. Só aparece com `modoRevisao: true`. */
+import { site } from '../config';
+import { pendencias } from '../data/pendencias';
+import { fontes } from '../data/fontes';
+
+const itens = Object.entries(pendencias);
+const externas = Object.values(fontes).filter((fonte) => fonte.tipo === 'externa');
+---
+
+{
+  site.modoRevisao && (
+    <section id="revisao" class="bg-[#fff3cf] py-14" aria-labelledby="revisao-titulo">
+      <div class="moldura">
+        <h2 id="revisao-titulo" class="text-3xl font-extrabold text-uva">Pontos a confirmar com o MPM</h2>
+        <p class="mt-3 max-w-[70ch]">
+          Esta lista some quando o site sai do modo revisão (em <code>src/config.ts</code>, mude{" "}
+          <code>modoRevisao</code> para <code>false</code>). Ela também está no arquivo <code>REVISAO.md</code> do
+          repositório.
+        </p>
+        <ol class="mt-6 max-w-[80ch] list-decimal space-y-3 pl-6">
+          {itens.map(([id, item]) => (
+            <li data-revisao={id}>
+              <a class="font-bold text-uva underline" href={`#${item.ancora}`}>
+                {item.secao}
+              </a>
+              : {item.texto}
+            </li>
+          ))}
+        </ol>
+
+        <h3 class="mt-10 text-xl font-bold text-uva">Fontes externas usadas no site</h3>
+        <p class="mt-2 max-w-[70ch]">
+          Estas informações não foram publicadas pelo MPM. Elas aparecem na página com o selo “Fonte externa”.
+        </p>
+        <ul class="mt-4 max-w-[80ch] list-disc space-y-1 pl-6">
+          {externas.map((fonte) => (
+            <li>
+              <a class="underline" href={fonte.url}>
+                {fonte.nome}
+                {'data' in fonte && fonte.data ? `, ${fonte.data}` : ''}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

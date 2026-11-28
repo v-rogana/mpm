@@ -1,0 +1,54 @@
+---
+import { getImage } from 'astro:assets';
+import fotoColetiva from '../assets/mulheres-do-mpm.webp';
+import Confirmar from './Confirmar.astro';
+
+// A foto coletiva é recortada pelo contorno das cabeças, como nas artes do MPM no Instagram.
+const foto = await getImage({ src: fotoColetiva, width: 1080, format: 'webp', quality: 82 });
+---
+
+<section id="inicio" class="reticula relative isolate overflow-hidden text-white">
+  <div class="moldura relative z-10 pt-12 sm:pt-16 lg:pt-20">
+    <h1>
+      <span class="block font-sans text-lg font-bold tracking-normal sm:text-xl">Movimento Popular da Mulher</span>
+      <span class="cartaz mt-4 block text-[clamp(3rem,10.5vw,5.6rem)]">Por um<br />feminismo<br />popular</span>
+    </h1>
+    <p class="mt-7 max-w-[34ch] text-xl leading-snug sm:text-[1.375rem]">
+      Há mais de 40 anos na luta pela garantia dos direitos de meninas e mulheres em Belo Horizonte e região
+      metropolitana.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="botao botao-principal" href="#participe">Faça parte do movimento</a>
+      <a class="botao botao-claro" href="#contribua">Contribua com o MPM</a>
+    </div>
+    <Confirmar id="fotos" class="mt-6 max-w-md" />
+  </div>
+
+  <figure class="foto-coletiva relative mt-8 lg:absolute lg:right-0 lg:bottom-0 lg:mt-0 lg:w-[min(64vw,1000px)]">
+    <svg class="block h-auto w-full" viewBox="0 825 1080 525" role="img" aria-labelledby="foto-coletiva-titulo">
+      <title id="foto-coletiva-titulo">
+        Mulheres de várias idades do Movimento Popular da Mulher, sorrindo e segurando a bandeira do movimento
+      </title>
+      <defs>
+        <clipPath id="contorno-coletivo">
+          <path
+            d="M0 992 Q11 968 42 954 Q57 899 103 896 Q141 893 169 927 Q174 875 201 869 Q222 859 251 866 Q283 872 299 920 Q330 918 354 936 Q374 918 398 919 Q413 916 430 925 Q432 879 463 863 Q494 850 519 865 Q547 880 550 935 Q566 963 572 966 Q590 932 619 933 Q643 908 672 911 Q691 911 703 926 Q720 887 750 882 Q788 876 806 927 Q826 924 833 932 Q851 900 885 899 Q930 897 948 939 Q966 922 998 927 Q1033 928 1052 949 Q1066 929 1080 927 L1080 1350 H0 Z"
+          ></path>
+        </clipPath>
+      </defs>
+      <image href={foto.src} y="825" width="1080" height="525" clip-path="url(#contorno-coletivo)"></image>
+    </svg>
+  </figure>
+  <!-- Reserva a altura da foto no desktop, onde ela fica posicionada no canto. -->
+  <div aria-hidden="true" class="hidden lg:block lg:h-[clamp(4rem,9vw,7.5rem)]"></div>
+</section>
+<div aria-hidden="true" class="h-2.5 bg-[repeating-linear-gradient(125deg,var(--color-girassol)_0_12px,#f3ac39_12px_15px)]"></div>
+
+<style>
+  /* Suaviza a borda esquerda da foto no desktop, onde ela não encosta na lateral da tela. */
+  @media (min-width: 64rem) {
+    .foto-coletiva {
+      mask-image: linear-gradient(to right, transparent 0, #000 9%);
+    }
+  }
+</style>

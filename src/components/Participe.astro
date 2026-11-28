@@ -1,0 +1,105 @@
+---
+import { Copy, GraduationCap, Handshake, MessageCircle } from '@lucide/astro';
+import { emailCom, site } from '../config';
+import Fonte from './Fonte.astro';
+import Confirmar from './Confirmar.astro';
+
+const caminhos = [
+  {
+    icone: MessageCircle,
+    titulo: 'Venha para o movimento',
+    texto: 'Mande uma mensagem no privado do nosso Instagram e conte um pouco sobre você.',
+    acao: 'Mandar mensagem no Instagram',
+    href: site.instagram.mensagem,
+  },
+  {
+    icone: GraduationCap,
+    titulo: 'Leve o debate para sua escola ou universidade',
+    texto: 'Conte de qual escola ou universidade você faz parte e qual tema gostaria de trabalhar.',
+    acao: 'Escrever sobre o Pé na Escola',
+    href: emailCom('Convite para o projeto Pé na Escola'),
+  },
+  {
+    icone: Handshake,
+    titulo: 'Proponha uma parceria',
+    texto: 'Empresas, sindicatos e organizações podem somar com o MPM, por exemplo na capacitação e no banco de currículos.',
+    acao: 'Escrever com uma proposta',
+    href: emailCom('Proposta de parceria com o MPM'),
+  },
+];
+---
+
+<section id="participe" class="bg-lilas py-16 sm:py-24" aria-labelledby="participe-titulo">
+  <div class="moldura">
+    <div class="max-w-[52ch]">
+      <h2 id="participe-titulo" class="text-4xl font-extrabold tracking-tight text-uva sm:text-5xl">
+        Faça parte do Movimento Popular da Mulher
+      </h2>
+      <p class="mt-4 text-xl">Estamos esperando por você! Vamos juntas.</p>
+    </div>
+
+    <ul class="mt-10 grid gap-5 md:grid-cols-3">
+      {
+        caminhos.map(({ icone: Icone, titulo, texto, acao, href }) => (
+          <li class="flex flex-col rounded-3xl bg-papel p-6">
+            <Icone size={30} stroke-width={1.75} aria-hidden="true" class="text-orquidea-escura" />
+            <h3 class="mt-4 text-xl leading-snug font-bold text-uva">{titulo}</h3>
+            <p class="mt-2">{texto}</p>
+            <a class="link mt-auto pt-5" href={href}>
+              {acao}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div
+      id="contribua"
+      class="reticula mt-8 grid gap-8 rounded-3xl p-6 text-white sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:items-center"
+    >
+      <div>
+        <h3 class="cartaz text-[clamp(2.2rem,6vw,3.4rem)]">Contribua com o MPM</h3>
+        <p class="mt-5 max-w-[46ch] text-lg">
+          Nossa luta é árdua! Sobram desafios e faltam recursos. Precisamos da sua ajuda para seguirmos transformando a
+          vida de meninas e mulheres.
+        </p>
+        <Fonte id="ig-contribua" tema="escuro" class="mt-4" />
+      </div>
+
+      <div class="rounded-2xl bg-papel p-5 text-tinta sm:p-6">
+        <p class="font-bold text-uva">Doe pelo Pix</p>
+        <p class="mt-1 text-[0.95rem]">Chave ({site.pix.tipo}):</p>
+        <p class="mt-1 font-bold break-all text-uva sm:text-lg" id="chave-pix">{site.pix.chave}</p>
+        <button
+          type="button"
+          class="copiar-pix botao botao-escuro mt-4 hidden"
+          data-chave={site.pix.chave}
+          aria-describedby="chave-pix"
+        >
+          <Copy size={18} aria-hidden="true" />
+          <span>Copiar chave Pix</span>
+        </button>
+        <p class="aviso-pix mt-2 text-sm font-bold text-uva" role="status" aria-live="polite"></p>
+        <Confirmar id="pix-titular" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // O botão só aparece se o navegador permitir copiar; sem ele, a chave continua visível para copiar à mão.
+  const botao = document.querySelector<HTMLButtonElement>('.copiar-pix');
+  const aviso = document.querySelector<HTMLElement>('.aviso-pix');
+
+  if (botao && navigator.clipboard) {
+    botao.classList.remove('hidden');
+    botao.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(botao.dataset.chave ?? '');
+        if (aviso) aviso.textContent = 'Chave Pix copiada. Cole no app do seu banco.';
+      } catch {
+        if (aviso) aviso.textContent = 'Não deu para copiar automaticamente. Selecione a chave acima e copie.';
+      }
+    });
+  }
+</script>

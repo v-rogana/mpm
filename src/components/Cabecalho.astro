@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import { Menu, X } from '@lucide/astro';
+import logo from '../assets/logo-mpm.png';
+import { site } from '../config';
+import { pendencias } from '../data/pendencias';
+
+const itens = [
+  { href: '#quem-somos', texto: 'Quem somos' },
+  { href: '#eixos', texto: 'Eixos de atuação' },
+  { href: '#campanha', texto: 'Campanha' },
+  { href: '#participe', texto: 'Faça parte' },
+  { href: '#trajetoria', texto: 'Trajetória' },
+  { href: '#ajuda', texto: 'Buscar ajuda' },
+];
+
+const totalPendencias = Object.keys(pendencias).length;
+---
+
+{
+  site.modoRevisao && (
+    <div class="bg-girassol text-tinta">
+      <p class="moldura py-2 text-sm leading-snug">
+        <strong>Versão para revisão do MPM.</strong> Há {totalPendencias} pontos marcados com “A confirmar”.{' '}
+        <a class="font-bold underline" href="#revisao">
+          Ver a lista completa
+        </a>
+      </p>
+    </div>
+  )
+}
+
+<header class="sticky top-0 z-40 border-b border-linha bg-papel/95 backdrop-blur supports-[backdrop-filter]:bg-papel/85">
+  <div class="moldura flex min-h-16 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2">
+    <a href="#inicio" class="flex items-center gap-3 rounded-full text-uva no-underline">
+      <Image src={logo} alt="" width={44} height={44} class="size-11 rounded-full" loading="eager" />
+      <span class="font-display text-[0.95rem] leading-tight font-bold">
+        Movimento Popular<br />da Mulher
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="botao-menu botao botao-claro min-h-11 px-4 xl:hidden"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+    >
+      <Menu size={20} aria-hidden="true" class="icone-abrir" />
+      <X size={20} aria-hidden="true" class="icone-fechar hidden" />
+      <span>Menu</span>
+    </button>
+
+    <nav id="menu-principal" aria-label="Navegação principal" class="menu w-full xl:w-auto">
+      <ul class="flex flex-col gap-1 pb-3 xl:flex-row xl:items-center xl:gap-0.5 xl:pb-0">
+        {
+          itens.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="block rounded-lg px-3 py-2.5 font-bold text-uva no-underline hover:bg-lilas-claro xl:px-2.5 xl:py-2"
+              >
+                {item.texto}
+              </a>
+            </li>
+          ))
+        }
+        <li class="mt-2 xl:mt-0 xl:ml-2">
+          <a href="#contribua" class="botao botao-principal">Contribua</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  /* Com JavaScript, o menu fica recolhido em telas pequenas. Sem JavaScript, fica sempre aberto. */
+  @media (width < 80rem) {
+    :global(.js) .menu:not([data-aberto]) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const botao = document.querySelector<HTMLButtonElement>('.botao-menu');
+  const menu = document.getElementById('menu-principal');
+
+  function definir(aberto: boolean) {
+    if (!botao || !menu) return;
+    botao.setAttribute('aria-expanded', String(aberto));
+    menu.toggleAttribute('data-aberto', aberto);
+    botao.querySelector('.icone-abrir')?.classList.toggle('hidden', aberto);
+    botao.querySelector('.icone-fechar')?.classList.toggle('hidden', !aberto);
+  }
+
+  botao?.addEventListener('click', () => definir(botao.getAttribute('aria-expanded') !== 'true'));
+  menu?.addEventListener('click', (evento) => {
+    if ((evento.target as HTMLElement).closest('a')) definir(false);
+  });
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && botao?.getAttribute('aria-expanded') === 'true') {
+      definir(false);
+      botao.focus();
+    }
+  });
+</script>

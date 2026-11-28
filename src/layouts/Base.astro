@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import rubik from '@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2?url';
+import atkinson from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+import { site } from '../config';
+import fotoColetiva from '../assets/mulheres-do-mpm.webp';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+}
+
+const { titulo = `${site.nome} | Por um feminismo popular`, descricao = site.descricao } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const imagemSocial = await getImage({ src: fotoColetiva, width: 1080, format: 'jpeg' });
+const urlImagemSocial = new URL(imagemSocial.src, Astro.site);
+
+// Dados estruturados para buscadores (schema.org).
+const organizacao = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: site.nome,
+  alternateName: site.sigla,
+  description: site.descricao,
+  url: canonica.href,
+  email: site.email,
+  areaServed: 'Belo Horizonte e região metropolitana, Minas Gerais, Brasil',
+  sameAs: [site.instagram.perfil],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+    </script>
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonica.href} />
+    {site.modoRevisao && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#aa4fa0" />
+    <link rel="icon" type="image/png" href={`${base}favicon.png`} />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+
+    <link rel="preload" href={rubik} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={atkinson} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica.href} />
+    <meta property="og:image" content={urlImagemSocial.href} />
+    <meta property="og:image:alt" content="Mulheres do Movimento Popular da Mulher reunidas com a bandeira do movimento" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organizacao)} />
+  </head>
+  <body class="min-h-dvh antialiased">
+    <a
+      href="#principal"
+      class="sr-only z-50 rounded-lg bg-white px-4 py-2 font-bold text-uva focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Pular para o conteúdo
+    </a>
+    <slot />
+  </body>
+</html>

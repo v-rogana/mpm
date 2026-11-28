@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@import "@fontsource-variable/rubik/wght.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+
+/*
+ * Identidade visual tirada das peças do MPM no Instagram:
+ * fundo orquídea com retícula, painéis uva, faixa lilás e títulos de cartaz
+ * (letra branca com contorno uva). O girassol vem da camiseta
+ * "A luta das mulheres muda o mundo" e fica reservado para a ação principal.
+ */
+@theme {
+  --font-display: "Rubik Variable", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+
+  --color-uva: #3e1650;
+  --color-uva-clara: #5b2770;
+  --color-orquidea: #aa4fa0;
+  --color-orquidea-escura: #8e3c86;
+  --color-lilas: #f3d3ee;
+  --color-lilas-claro: #faeaf7;
+  --color-papel: #fcf6fa;
+  --color-tinta: #2a0f36;
+  --color-girassol: #ffc94a;
+  --color-linha: #e2c6dc;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-papel);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 0.08em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-uva);
+    outline-offset: 3px;
+    border-radius: 4px;
+    box-shadow: 0 0 0 6px var(--color-girassol);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .moldura {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .moldura {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  /* Título de cartaz, como nas artes do MPM: letra branca, contorno uva e sombra chapada. */
+  .cartaz {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: #fff;
+    -webkit-text-stroke: 0.16em var(--color-uva);
+    paint-order: stroke fill;
+    text-shadow: 0.05em 0.07em 0 var(--color-uva);
+  }
+
+  /* Retícula de pontos usada no fundo das peças do movimento. */
+  .reticula {
+    background-color: var(--color-orquidea);
+    background-image: radial-gradient(rgb(255 255 255 / 0.2) 1.1px, transparent 1.5px);
+    background-size: 11px 11px;
+  }
+
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.875rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 999px;
+    border: 2px solid var(--color-uva);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+    cursor: pointer;
+  }
+
+  .botao:hover {
+    transform: translateY(-1px);
+  }
+
+  .botao-principal {
+    background: var(--color-girassol);
+    color: var(--color-uva);
+  }
+
+  .botao-principal:hover {
+    background: #ffd76e;
+  }
+
+  .botao-escuro {
+    background: var(--color-uva);
+    color: #fff;
+  }
+
+  .botao-escuro:hover {
+    background: var(--color-uva-clara);
+  }
+
+  .botao-claro {
+    background: #fff;
+    color: var(--color-uva);
+  }
+
+  .link {
+    color: var(--color-orquidea-escura);
+    font-weight: 700;
+    text-decoration-line: underline;
+  }
+
+  .link:hover {
+    color: var(--color-uva);
+  }
+
+  /* Marcação de conteúdo que ainda precisa ser confirmado pelo MPM (só aparece no modo revisão). */
+  .pendencia {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    padding: 0.3rem 0.6rem;
+    border: 1.5px dashed var(--color-uva);
+    border-radius: 0.5rem;
+    background: #fff3cf;
+    color: var(--color-tinta);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .pendencia strong {
+    white-space: nowrap;
+  }
+
+  /* Indicação de origem da informação. */
+  .fonte {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.4rem;
+    align-items: baseline;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .fonte-externa {
+    color: #5c3a62;
+  }
+
+  .selo {
+    display: inline-block;
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .selo-mpm {
+    background: var(--color-lilas);
+    color: var(--color-uva);
+  }
+
+  .selo-externa {
+    background: #fff;
+    color: #5c3a62;
+    border: 1px solid #b99ab3;
+  }
+}

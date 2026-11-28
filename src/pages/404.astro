@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+
+const inicio = import.meta.env.BASE_URL;
+---
+
+<Base titulo="Página não encontrada | Movimento Popular da Mulher">
+  <main id="principal" class="reticula grid min-h-dvh place-items-center px-4 text-white">
+    <div class="max-w-xl text-center">
+      <h1 class="cartaz text-[clamp(2.6rem,9vw,4.5rem)]">Página não encontrada</h1>
+      <p class="mt-6 text-xl">O endereço pode ter mudado. Volte ao início para conhecer o Movimento Popular da Mulher.</p>
+      <a class="botao botao-principal mt-8" href={inicio}>Ir para o início</a>
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,28 @@
+---
+/**
+ * Mostra de onde veio uma informação.
+ * Fontes externas recebem o selo "Fonte externa", para não serem confundidas com o que o MPM publicou.
+ */
+import { fontes, type FonteId } from '../data/fontes';
+
+interface Props {
+  id: FonteId;
+  class?: string;
+  /** Texto do link no lugar do nome da fonte. */
+  rotulo?: string;
+  /** Use "escuro" sobre fundos uva ou orquídea. */
+  tema?: 'claro' | 'escuro';
+}
+
+const { id, class: classe, rotulo, tema = 'claro' } = Astro.props;
+const fonte = fontes[id];
+const externa = fonte.tipo === 'externa';
+const texto = rotulo ?? ('data' in fonte && fonte.data ? `${fonte.nome}, ${fonte.data}` : fonte.nome);
+---
+
+<p class:list={['fonte', externa && tema === 'claro' && 'fonte-externa', classe]}>
+  <span class:list={['selo', externa ? 'selo-externa' : 'selo-mpm']}>{externa ? 'Fonte externa' : 'Do MPM'}</span>
+  <a class:list={['underline', tema === 'escuro' ? 'text-white hover:text-lilas' : 'hover:text-uva']} href={fonte.url}>
+    {texto}
+  </a>
+</p>

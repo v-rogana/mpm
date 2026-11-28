@@ -1,0 +1,72 @@
+---
+import { LogOut, Phone } from '@lucide/astro';
+import { canais } from '../data/ajuda';
+import Fonte from './Fonte.astro';
+
+// Página neutra para a saída rápida. Usada quando alguém precisa fechar o site sem chamar atenção.
+const paginaNeutra = 'https://www.google.com/search?q=previs%C3%A3o+do+tempo';
+---
+
+<aside id="ajuda" class="border-t-8 border-uva bg-white py-16 sm:py-20" aria-labelledby="ajuda-titulo">
+  <div class="moldura">
+    <div class="flex flex-wrap items-start justify-between gap-6">
+      <div class="max-w-[58ch]">
+        <h2 id="ajuda-titulo" class="text-3xl font-extrabold tracking-tight text-uva sm:text-4xl">
+          Onde buscar ajuda em BH e Minas Gerais
+        </h2>
+        <p class="mt-4 text-lg">
+          Estes canais públicos atendem mulheres em situação de violência. Você pode procurar o serviço diretamente, sem
+          passar pelo MPM.
+        </p>
+      </div>
+      <div class="max-w-[30ch]">
+        <a class="saida-rapida botao botao-escuro" href={paginaNeutra} rel="noreferrer">
+          <LogOut size={18} aria-hidden="true" />
+          Sair rápido desta página
+        </a>
+        <p class="mt-2 text-sm">
+          Se alguém mexe no seu celular ou computador, apague este site do histórico depois.
+        </p>
+      </div>
+    </div>
+
+    <ul class="mt-10 grid gap-x-10 gap-y-2 md:grid-cols-2">
+      {
+        canais.map((canal) => (
+          <li class="border-t border-linha py-6">
+            <h3 class="text-xl font-bold text-uva">{canal.titulo}</h3>
+            <p class="mt-2 max-w-[56ch]">{canal.texto}</p>
+            {canal.detalhes && (
+              <ul class="mt-2 space-y-0.5 text-[0.95rem]">
+                {canal.detalhes.map((detalhe) => (
+                  <li>{detalhe}</li>
+                ))}
+              </ul>
+            )}
+            <div class="mt-4 flex flex-wrap gap-2">
+              {canal.telefones.map((telefone) => (
+                <a
+                  class:list={['botao', canal.urgente ? 'botao-principal' : 'botao-claro']}
+                  href={`tel:${telefone.numero}`}
+                >
+                  <Phone size={18} aria-hidden="true" />
+                  {telefone.exibicao}
+                </a>
+              ))}
+            </div>
+            {canal.fonte && <Fonte id={canal.fonte} class="mt-3" />}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</aside>
+
+<script>
+  // Saída rápida: troca a página sem deixar este site no botão "voltar" do navegador.
+  const saida = document.querySelector<HTMLAnchorElement>('.saida-rapida');
+  saida?.addEventListener('click', (evento) => {
+    evento.preventDefault();
+    window.location.replace(saida.href);
+  });
+</script>

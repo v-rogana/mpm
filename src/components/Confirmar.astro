@@ -1,0 +1,25 @@
+---
+/**
+ * Marca no próprio texto um ponto que o MPM ainda precisa confirmar.
+ * Só aparece com `modoRevisao: true` em src/config.ts.
+ */
+import { site } from '../config';
+import { pendencias, type PendenciaId } from '../data/pendencias';
+
+interface Props {
+  id: PendenciaId;
+  class?: string;
+}
+
+const { id, class: classe } = Astro.props;
+const pendencia = pendencias[id];
+---
+
+{
+  site.modoRevisao && (
+    <span class:list={['pendencia', classe]} data-pendencia={id}>
+      <strong>A confirmar:</strong>
+      <span>{pendencia.texto}</span>
+    </span>
+  )
+}

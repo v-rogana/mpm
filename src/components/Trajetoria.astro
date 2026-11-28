@@ -1,0 +1,101 @@
+---
+import { CalendarDays } from '@lucide/astro';
+import { site } from '../config';
+import { fontes } from '../data/fontes';
+import { trajetoria } from '../data/trajetoria';
+import Fonte from './Fonte.astro';
+import Confirmar from './Confirmar.astro';
+
+const filtros = [
+  { valor: 'todos', rotulo: 'Todos' },
+  { valor: 'mpm', rotulo: 'Publicados pelo MPM' },
+  { valor: 'externa', rotulo: 'Fontes externas' },
+];
+---
+
+<section id="trajetoria" class="moldura py-16 sm:py-24" aria-labelledby="trajetoria-titulo">
+  <div class="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-start">
+    <div class="max-w-[52ch]">
+      <h2 id="trajetoria-titulo" class="text-4xl font-extrabold tracking-tight text-uva sm:text-5xl">
+        Trajetória e memória
+      </h2>
+      <p class="mt-4 text-lg">
+        Registros do que o MPM fez e de onde esteve, do mais recente ao mais antigo. Cada item indica a fonte.
+      </p>
+    </div>
+
+    <aside class="rounded-3xl bg-lilas-claro p-6 ring-1 ring-linha" aria-labelledby="agenda-titulo">
+      <div class="flex items-center gap-3">
+        <CalendarDays size={26} stroke-width={1.75} aria-hidden="true" class="text-orquidea-escura" />
+        <h3 id="agenda-titulo" class="text-xl font-bold text-uva">Próximos encontros</h3>
+      </div>
+      <p class="mt-3">As datas dos encontros e atividades saem no Instagram do MPM.</p>
+      <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+        <a class="link" href={site.instagram.perfil}>Ver a agenda no Instagram</a>
+        <a class="link" href={fontes.relatorios.url}>Relatórios mensais</a>
+      </div>
+      <Confirmar id="agenda" />
+    </aside>
+  </div>
+
+  <div class="filtros mt-10 hidden flex-wrap items-center gap-2" role="group" aria-label="Filtrar registros pela origem">
+    {
+      filtros.map((filtro, i) => (
+        <button
+          type="button"
+          data-filtro={filtro.valor}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          class="min-h-11 rounded-full border-2 border-uva px-4 py-1.5 font-bold text-uva aria-pressed:bg-uva aria-pressed:text-white"
+        >
+          {filtro.rotulo}
+        </button>
+      ))
+    }
+    <p class="contagem ml-1 text-sm" role="status" aria-live="polite"></p>
+  </div>
+
+  <ol class="mt-8 border-l-2 border-orquidea">
+    {
+      trajetoria.map((marco) => (
+        <li data-origem={fontes[marco.fonte].tipo} class="relative pb-9 pl-6 last:pb-0 sm:pl-10">
+          <span aria-hidden="true" class="absolute top-2 -left-[9px] size-4 rounded-full border-[3px] border-papel bg-orquidea" />
+          <article class="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
+            <time datetime={marco.iso} class="font-display text-lg font-bold text-orquidea-escura">
+              {marco.quando}
+            </time>
+            <div class="max-w-[64ch]">
+              <h3 class="text-xl leading-snug font-bold text-uva">{marco.titulo}</h3>
+              <p class="mt-1.5">{marco.texto}</p>
+              <Fonte id={marco.fonte} class="mt-2" />
+              {marco.confirmar && <Confirmar id={marco.confirmar} />}
+            </div>
+          </article>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<script>
+  const grupo = document.querySelector<HTMLElement>('.filtros');
+  const botoes = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filtro]'));
+  const itens = Array.from(document.querySelectorAll<HTMLElement>('[data-origem]'));
+  const contagem = document.querySelector<HTMLElement>('.contagem');
+
+  function filtrar(valor: string) {
+    let visiveis = 0;
+    for (const item of itens) {
+      const mostrar = valor === 'todos' || item.dataset.origem === valor;
+      item.hidden = !mostrar;
+      if (mostrar) visiveis++;
+    }
+    for (const botao of botoes) botao.setAttribute('aria-pressed', String(botao.dataset.filtro === valor));
+    if (contagem) contagem.textContent = `${visiveis} ${visiveis === 1 ? 'registro' : 'registros'}`;
+  }
+
+  if (grupo) {
+    grupo.classList.replace('hidden', 'flex');
+    for (const botao of botoes) botao.addEventListener('click', () => filtrar(botao.dataset.filtro ?? 'todos'));
+    filtrar('todos');
+  }
+</script>

@@ -1,0 +1,45 @@
+---
+import { eixos } from '../data/eixos';
+import Fonte from './Fonte.astro';
+import Confirmar from './Confirmar.astro';
+---
+
+<section id="eixos" class="bg-lilas-claro py-16 sm:py-24" aria-labelledby="eixos-titulo">
+  <div class="moldura">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-[46ch]">
+        <h2 id="eixos-titulo" class="text-4xl font-extrabold tracking-tight text-uva sm:text-5xl">Eixos de atuação</h2>
+        <p class="mt-4 text-lg">
+          Nosso trabalho se organiza em quatro frentes. Conheça o que fazemos em cada uma.
+        </p>
+      </div>
+      <Fonte id="ig-eixos" rotulo="Ver a publicação dos eixos no Instagram" />
+    </div>
+
+    <ul class="mt-10 grid gap-5 md:grid-cols-2">
+      {
+        eixos.map((eixo) => (
+          <li class="flex flex-col rounded-3xl bg-uva p-6 text-white sm:p-8" id={`eixo-${eixo.id}`}>
+            <div class="flex items-start gap-4">
+              <span class="grid size-14 shrink-0 place-items-center rounded-2xl bg-orquidea">
+                <eixo.icone size={30} stroke-width={1.75} aria-hidden="true" />
+              </span>
+              <h3 class="pt-1 text-2xl leading-tight font-bold sm:text-[1.7rem]">{eixo.titulo}</h3>
+            </div>
+            <ul class="mt-6 space-y-3 border-t border-white/20 pt-5">
+              {eixo.acoes.map((acao) => (
+                <li class="flex gap-3">
+                  <acao.icone size={22} stroke-width={1.75} aria-hidden="true" class="mt-0.5 shrink-0 text-lilas" />
+                  <div>
+                    <p>{acao.texto}</p>
+                    {acao.confirmar && <Confirmar id={acao.confirmar} />}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
