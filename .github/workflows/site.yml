@@ -23,7 +23,10 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      # `npm install` em vez de `npm ci`: o lock gerado no Windows não registra algumas
+      # dependências opcionais de WebAssembly que o npm exige no Linux (bug conhecido do npm).
+      # A action oficial do Astro, usada na publicação, também instala assim.
+      - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npm test
