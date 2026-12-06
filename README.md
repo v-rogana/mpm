@@ -10,13 +10,20 @@ Site do Movimento Popular da Mulher de Belo Horizonte. Há mais de 40 anos por u
 | --- | --- | --- |
 | Abertura | Apresentação e chamadas para participar e contribuir | `src/components/Abertura.astro` |
 | Quem somos | Texto do MPM, conselhos onde atua, diretoria | `src/components/QuemSomos.astro` |
+| Nossa história (chamada) | Régua dos anos com atalhos para os capítulos | `src/components/HistoriaResumo.astro` |
 | Eixos de atuação | Os 4 eixos e as ações de cada um, como publicados no Instagram | `src/data/eixos.ts` |
 | Campanha | “Em BH, Secretaria da Mulher já!” e abaixo-assinado | `src/components/Campanha.astro` |
 | Projetos | Elas Fazem Acontecer, Pé na Escola e materiais do MPM | `src/components/Projetos.astro` |
 | Faça parte | Como se juntar ao movimento, propor parceria e doar pelo Pix | `src/components/Participe.astro` |
-| Trajetória | Linha do tempo com filtro por origem da informação | `src/data/trajetoria.ts` |
-| Buscar ajuda | Canais públicos de atendimento, com saída rápida | `src/data/ajuda.ts` |
+| Buscar ajuda (chamada) | 190, 180 e link para a página de ajuda | `src/components/Ajuda.astro` |
 | Rodapé | Contatos e transparência | `src/components/Rodape.astro` |
+
+Outras páginas:
+
+| Página | Conteúdo | Arquivo |
+| --- | --- | --- |
+| Nossa história (`/historia/`) | Linha do tempo em capítulos, anos sem registro e convite para enviar memórias | `src/pages/historia.astro`, dados em `src/data/trajetoria.ts` |
+| Preciso de ajuda (`/preciso-de-ajuda/`) | 190, serviços públicos, contato com o MPM e dicas de segurança, com saída rápida | `src/pages/preciso-de-ajuda.astro`, dados em `src/data/ajuda.ts` |
 
 Contatos, chave Pix e o **modo revisão** ficam em `src/config.ts`.
 
@@ -54,10 +61,12 @@ Os testes ficam em `tests/site.spec.ts` e usam [Playwright](https://playwright.d
 
 - acessibilidade automática (WCAG 2.2 nível AA) no celular e no desktop;
 - ausência de rolagem horizontal;
+- as três páginas no celular e no desktop, e o cabeçalho numa linha só a partir de 1280 px;
 - os quatro eixos de atuação publicados pelo MPM;
-- selo em toda informação de fonte externa e o filtro da trajetória;
+- selo em toda informação de fonte externa, ordem cronológica da história e atalhos da régua dos anos;
+- canais públicos antes do contato com o MPM na página de ajuda;
 - menu do celular (abre, fecha com Esc, devolve o foco);
-- botão de copiar a chave Pix e saída rápida;
+- botão de copiar a chave Pix e saída rápida (botão e Shift três vezes);
 - links internos e a página 404.
 
 A checagem automática encontra parte dos problemas de acessibilidade, não todos. Teste também com teclado e leitor de tela antes de publicar mudanças grandes.

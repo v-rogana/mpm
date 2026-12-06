@@ -1,0 +1,55 @@
+---
+/**
+ * Botão de saída rápida, para quem precisa fechar o site sem chamar atenção.
+ * Troca a página por uma busca neutra sem deixar este site no botão "voltar".
+ * Com `fixo`, fica no canto da tela e também responde à tecla Shift apertada três vezes.
+ */
+import { LogOut } from '@lucide/astro';
+
+interface Props {
+  fixo?: boolean;
+  class?: string;
+}
+
+const { fixo = false, class: classe } = Astro.props;
+const paginaNeutra = 'https://www.google.com/search?q=previs%C3%A3o+do+tempo';
+---
+
+<a
+  class:list={[
+    'saida-rapida botao botao-escuro',
+    fixo && 'fixed right-4 bottom-4 z-50 shadow-[0_6px_0_var(--color-girassol)] sm:right-6 sm:bottom-6',
+    classe,
+  ]}
+  href={paginaNeutra}
+  rel="noreferrer"
+  data-atalho={fixo ? 'shift' : undefined}
+>
+  <LogOut size={18} aria-hidden="true" />
+  Sair rápido desta página
+</a>
+
+<script>
+  function sair(link: HTMLAnchorElement) {
+    window.location.replace(link.href);
+  }
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.saida-rapida')) {
+    link.addEventListener('click', (evento) => {
+      evento.preventDefault();
+      sair(link);
+    });
+  }
+
+  // Atalho do teclado: Shift três vezes em menos de um segundo (o mesmo do GOV.UK).
+  const comAtalho = document.querySelector<HTMLAnchorElement>('.saida-rapida[data-atalho="shift"]');
+  if (comAtalho) {
+    let toques: number[] = [];
+    document.addEventListener('keyup', (evento) => {
+      if (evento.key !== 'Shift') return;
+      const agora = Date.now();
+      toques = [...toques.filter((t) => agora - t < 1000), agora];
+      if (toques.length >= 3) sair(comAtalho);
+    });
+  }
+</script>

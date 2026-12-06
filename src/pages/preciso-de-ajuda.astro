@@ -1,0 +1,102 @@
+---
+import { Mail, Phone, ShieldCheck } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import CanaisAjuda from '../components/CanaisAjuda.astro';
+import SaidaRapida from '../components/SaidaRapida.astro';
+import Confirmar from '../components/Confirmar.astro';
+import IconeInstagram from '../components/IconeInstagram.astro';
+import { emailCom, site } from '../config';
+import { canais } from '../data/ajuda';
+
+// O 190 fica em destaque no topo; os demais canais vêm na lista.
+const servicos = canais.filter((canal) => !canal.urgente);
+---
+
+<Base
+  titulo="Preciso de ajuda | Movimento Popular da Mulher"
+  descricao="Onde buscar ajuda em Belo Horizonte e Minas Gerais se você vive ou viveu violência: serviços públicos e como falar com o Movimento Popular da Mulher."
+>
+  <Cabecalho atual="ajuda" />
+  <SaidaRapida fixo />
+  <main id="principal">
+    <section class="border-t-8 border-uva bg-white" aria-labelledby="ajuda-titulo">
+      <div class="moldura grid gap-8 py-12 sm:py-16 lg:grid-cols-[1.3fr_1fr] lg:items-start">
+        <div class="max-w-[58ch]">
+          <h1 id="ajuda-titulo" class="text-4xl font-extrabold tracking-tight text-uva sm:text-5xl">Preciso de ajuda</h1>
+          <p class="mt-5 text-xl leading-snug">Se você vive ou viveu violência, você não está sozinha.</p>
+          <p class="mt-3 text-lg">
+            Os serviços públicos desta página são gratuitos e têm equipes preparadas para atender. Você pode procurá-los
+            diretamente, sem passar pelo MPM.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-uva p-6 text-white sm:p-8">
+          <h2 class="text-2xl font-extrabold">Está em perigo agora?</h2>
+          <p class="mt-2">Chame a Polícia Militar para pedir ajuda no local.</p>
+          <a class="botao botao-principal mt-5 text-lg" href="tel:190">
+            <Phone size={20} aria-hidden="true" />
+            Ligar 190
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos" class="moldura py-12 sm:py-16" aria-labelledby="servicos-titulo">
+      <h2 id="servicos-titulo" class="text-3xl font-extrabold tracking-tight text-uva sm:text-4xl">
+        Serviços públicos em BH e Minas Gerais
+      </h2>
+      <p class="mt-3 max-w-[60ch] text-lg">Comece por aqui. São os caminhos mais rápidos para orientação, denúncia e acompanhamento.</p>
+      <div class="mt-8">
+        <CanaisAjuda lista={servicos} />
+      </div>
+    </section>
+
+    <section id="falar-com-o-mpm" class="bg-lilas py-12 sm:py-16" aria-labelledby="mpm-titulo">
+      <div class="moldura max-w-[72rem]">
+        <div class="max-w-[60ch]">
+          <h2 id="mpm-titulo" class="text-3xl font-extrabold tracking-tight text-uva sm:text-4xl">Falar com o MPM</h2>
+          <p class="mt-4 text-lg">
+            Se você quiser conversar com a gente, mande mensagem no privado do Instagram ou escreva para o nosso e-mail.
+            Vamos te acolher e ajudar a encontrar o apoio certo na rede de proteção.
+          </p>
+          <p class="mt-3">A resposta pode levar algum tempo. Em emergência, ligue 190.</p>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class="botao botao-escuro" href={site.instagram.mensagem}>
+            <IconeInstagram size={18} />
+            Mandar mensagem no Instagram
+          </a>
+          <a class="botao botao-claro" href={emailCom('Preciso de apoio')}>
+            <Mail size={18} aria-hidden="true" />
+            Escrever um e-mail
+          </a>
+        </div>
+        <Confirmar id="acolhimento" class="max-w-[70ch]" />
+      </div>
+    </section>
+
+    <section id="seguranca" class="moldura py-12 sm:py-16" aria-labelledby="seguranca-titulo">
+      <div class="flex items-center gap-3">
+        <ShieldCheck size={32} stroke-width={1.75} aria-hidden="true" class="text-orquidea-escura" />
+        <h2 id="seguranca-titulo" class="text-3xl font-extrabold tracking-tight text-uva sm:text-4xl">
+          Navegue com segurança
+        </h2>
+      </div>
+      <ul class="mt-6 grid max-w-[70ch] gap-4 text-lg">
+        <li>
+          O botão <strong>Sair rápido desta página</strong>, no canto da tela, troca este site por uma busca do Google. Você
+          também pode apertar a tecla <kbd class="rounded border border-linha bg-white px-1.5 font-sans text-base">Shift</kbd>
+          três vezes seguidas.
+        </li>
+        <li>
+          A saída rápida não apaga o histórico do navegador. Se alguém mexe no seu celular ou computador, apague este site
+          do histórico depois ou use uma aba anônima.
+        </li>
+        <li>Se puder, use um aparelho de uma pessoa de confiança.</li>
+      </ul>
+    </section>
+  </main>
+  <Rodape espacoInferior />
+</Base>

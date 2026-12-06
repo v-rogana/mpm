@@ -1,0 +1,29 @@
+---
+/** Chamada para a página da história, na página inicial. */
+import { ArrowRight } from '@lucide/astro';
+import ReguaDosAnos from './ReguaDosAnos.astro';
+
+const paginaHistoria = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}historia/`;
+---
+
+<section id="historia" class="moldura py-16 sm:py-24" aria-labelledby="historia-titulo">
+  <div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+    <div class="max-w-[54ch]">
+      <h2 id="historia-titulo" class="text-4xl font-extrabold tracking-tight text-uva sm:text-5xl">
+        Há mais de 40 anos na luta
+      </h2>
+      <p class="mt-4 text-lg">
+        Da luta pela criação das delegacias e dos conselhos da mulher, nos anos 1980, à campanha pela Secretaria da Mulher
+        em BH. Conheça os capítulos dessa história.
+      </p>
+    </div>
+    <a class="botao botao-escuro justify-self-start" href={paginaHistoria}>
+      Ver a linha do tempo completa
+      <ArrowRight size={18} aria-hidden="true" />
+    </a>
+  </div>
+
+  <div class="reticula mt-10 rounded-3xl p-5 text-white sm:p-8">
+    <ReguaDosAnos destino={paginaHistoria} />
+  </div>
+</section>

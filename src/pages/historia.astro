@@ -1,0 +1,194 @@
+---
+import { Mail, PenLine } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import ReguaDosAnos from '../components/ReguaDosAnos.astro';
+import Fonte from '../components/Fonte.astro';
+import Confirmar from '../components/Confirmar.astro';
+import IconeInstagram from '../components/IconeInstagram.astro';
+import { emailCom, site } from '../config';
+import { fontes } from '../data/fontes';
+import { capitulos, lacunas, type Capitulo, type Lacuna } from '../data/trajetoria';
+
+// Capítulos e lacunas intercalados, na ordem em que aparecem na página.
+type Trecho = { tipo: 'capitulo'; capitulo: Capitulo } | { tipo: 'lacuna'; lacuna: Lacuna };
+const trechos: Trecho[] = capitulos.flatMap((capitulo) => {
+  const lacuna = lacunas.find((l) => l.inicio === capitulo.fim + 1);
+  return [{ tipo: 'capitulo', capitulo }, ...(lacuna ? [{ tipo: 'lacuna', lacuna } as const] : [])] as Trecho[];
+});
+
+const periodoDaLacuna = (l: Lacuna) => (l.inicio === l.fim ? `${l.inicio}` : `${l.inicio} a ${l.fim}`);
+---
+
+<Base
+  titulo="Nossa história | Movimento Popular da Mulher"
+  descricao="A trajetória do Movimento Popular da Mulher em Belo Horizonte, da luta pelas delegacias e conselhos da mulher nos anos 1980 à campanha pela Secretaria da Mulher."
+>
+  <Cabecalho atual="historia" />
+  <main id="principal">
+    <section class="reticula text-white" aria-labelledby="historia-titulo">
+      <div class="moldura pt-12 pb-10 sm:pt-16 sm:pb-14">
+        <h1 id="historia-titulo" class="cartaz text-[clamp(3rem,10vw,5.4rem)]">Nossa história</h1>
+        <p class="mt-6 max-w-[40ch] text-xl leading-snug sm:text-[1.375rem]">
+          Há mais de 40 anos na luta pela garantia dos direitos de meninas e mulheres em Belo Horizonte e região
+          metropolitana.
+        </p>
+        <p class="mt-4 max-w-[60ch]">
+          Esta linha do tempo junta o que o MPM publicou e o que saiu em outras fontes, sempre com a origem indicada. Ela
+          está sendo construída aos poucos, com a memória das militantes.
+        </p>
+        <ReguaDosAnos class="mt-10" />
+      </div>
+    </section>
+
+    <div class="moldura py-14 sm:py-20">
+      {
+        trechos.map((trecho) =>
+          trecho.tipo === 'capitulo' ? (
+            <section
+              id={trecho.capitulo.id}
+              class="capitulo grid gap-x-12 gap-y-6 border-t-2 border-uva pt-8 pb-14 lg:grid-cols-[19rem_1fr] lg:pb-20"
+              aria-labelledby={`${trecho.capitulo.id}-titulo`}
+            >
+              <header class="lg:sticky lg:top-28 lg:self-start">
+                <p class="text-sm font-bold tracking-wide text-orquidea-escura uppercase">{trecho.capitulo.periodo}</p>
+                <p aria-hidden="true" class="ano-grande mt-1">
+                  {trecho.capitulo.rotulo}
+                </p>
+                <h2 id={`${trecho.capitulo.id}-titulo`} class="mt-3 text-2xl leading-tight font-extrabold text-uva sm:text-[1.75rem]">
+                  {trecho.capitulo.titulo}
+                </h2>
+                {trecho.capitulo.confirmar && <Confirmar id={trecho.capitulo.confirmar} />}
+              </header>
+
+              <ol class="marcos">
+                {trecho.capitulo.marcos.map((marco) => (
+                  <li data-origem={fontes[marco.fonte].tipo} class="marco relative pb-10 pl-8 last:pb-0 sm:pl-10">
+                    <article>
+                      <time datetime={marco.iso} class="font-display text-lg font-bold text-orquidea-escura">
+                        {marco.quando}
+                      </time>
+                      <h3 class="mt-0.5 text-xl leading-snug font-bold text-uva">{marco.titulo}</h3>
+                      <p class="mt-1.5 max-w-[62ch]">{marco.texto}</p>
+                      <Fonte id={marco.fonte} class="mt-2" />
+                      {marco.confirmar && <Confirmar id={marco.confirmar} />}
+                    </article>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : (
+            <aside
+              class="lacuna mb-14 grid gap-x-12 gap-y-4 rounded-3xl border-2 border-dashed border-orquidea bg-lilas-claro p-6 sm:p-8 lg:mb-20 lg:grid-cols-[19rem_1fr] lg:items-center"
+              aria-label={`De ${periodoDaLacuna(trecho.lacuna)}: registros a reunir`}
+            >
+              <p aria-hidden="true" class="ano-vazado" data-periodo={`${trecho.lacuna.inicio}–${trecho.lacuna.fim}`} />
+              <div>
+                <p class="text-xl font-extrabold text-uva">
+                  {periodoDaLacuna(trecho.lacuna)}: registros a reunir
+                </p>
+                <p class="mt-2 max-w-[60ch]">
+                  Ainda não reunimos aqui registros destes anos. Se você tem fotos, jornais, panfletos ou lembranças do
+                  MPM desse período, envie para nós.
+                </p>
+                <a class="link mt-3 inline-block" href="#memoria">
+                  Enviar um registro
+                </a>
+              </div>
+            </aside>
+          ),
+        )
+      }
+    </div>
+
+    <section class="bg-uva py-16 text-white sm:py-20" aria-labelledby="proximos-titulo">
+      <div class="moldura grid gap-12 lg:grid-cols-2">
+        <div>
+          <h2 id="proximos-titulo" class="text-4xl font-extrabold tracking-tight sm:text-5xl">Os próximos capítulos</h2>
+          <p class="mt-4 max-w-[46ch] text-lg">
+            A luta continua. Em 2026, seguimos na campanha pela criação da Secretaria da Mulher em Belo Horizonte.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a class="botao botao-principal" href={fontes['abaixo-assinado'].url}>Assinar o abaixo-assinado</a>
+            <a class="botao botao-claro" href={site.instagram.perfil}>Ver a agenda no Instagram</a>
+          </div>
+        </div>
+
+        <div id="memoria" class="rounded-3xl bg-papel p-6 text-tinta sm:p-8">
+          <PenLine size={30} stroke-width={1.75} aria-hidden="true" class="text-orquidea-escura" />
+          <h2 class="mt-3 text-2xl font-extrabold text-uva">Ajude a contar essa história</h2>
+          <p class="mt-2">
+            Você fez parte do MPM ou guarda fotos, jornais, panfletos ou lembranças do movimento? Mande para nós. Cada
+            registro ajuda a preencher a linha do tempo.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a class="botao botao-escuro" href={site.instagram.mensagem}>
+              <IconeInstagram size={18} />
+              Enviar pelo Instagram
+            </a>
+            <a class="botao botao-claro" href={emailCom('Memória do MPM')}>
+              <Mail size={18} aria-hidden="true" />
+              Enviar por e-mail
+            </a>
+          </div>
+          <Confirmar id="memoria" />
+        </div>
+      </div>
+    </section>
+  </main>
+  <Rodape />
+</Base>
+
+<style>
+  /* Ano em destaque de cada capítulo: grande, cheio, com a sombra chapada dos cartazes do MPM. */
+  .ano-grande {
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 16vw, 7.5rem);
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: var(--color-uva);
+    text-shadow: 0.045em 0.055em 0 var(--color-girassol);
+  }
+
+  /* Anos sem registro: o mesmo número, só no contorno, como um espaço a preencher. */
+  .ano-vazado::before {
+    content: attr(data-periodo);
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 9vw, 3.6rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-orquidea-escura);
+  }
+
+  /* Linha do tempo dentro do capítulo: traço uva com um ponto girassol em cada marco. */
+  .marco::before {
+    content: '';
+    position: absolute;
+    top: 0.55rem;
+    bottom: -0.55rem;
+    left: 0.4375rem;
+    width: 2px;
+    background: var(--color-linha);
+  }
+
+  .marco:last-child::before {
+    display: none;
+  }
+
+  .marco::after {
+    content: '';
+    position: absolute;
+    top: 0.4rem;
+    left: 0;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 999px;
+    background: var(--color-girassol);
+    box-shadow: 0 0 0 3px var(--color-uva);
+  }
+</style>

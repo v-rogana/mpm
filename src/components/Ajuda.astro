@@ -1,72 +1,28 @@
 ---
-import { LogOut, Phone } from '@lucide/astro';
-import { canais } from '../data/ajuda';
+/** Chamada curta para a página de ajuda, no fim da página inicial. */
+import { ArrowRight, Phone } from '@lucide/astro';
 import Fonte from './Fonte.astro';
 
-// Página neutra para a saída rápida. Usada quando alguém precisa fechar o site sem chamar atenção.
-const paginaNeutra = 'https://www.google.com/search?q=previs%C3%A3o+do+tempo';
+const paginaAjuda = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}preciso-de-ajuda/`;
 ---
 
-<aside id="ajuda" class="border-t-8 border-uva bg-white py-16 sm:py-20" aria-labelledby="ajuda-titulo">
-  <div class="moldura">
-    <div class="flex flex-wrap items-start justify-between gap-6">
-      <div class="max-w-[58ch]">
-        <h2 id="ajuda-titulo" class="text-3xl font-extrabold tracking-tight text-uva sm:text-4xl">
-          Onde buscar ajuda em BH e Minas Gerais
-        </h2>
-        <p class="mt-4 text-lg">
-          Estes canais públicos atendem mulheres em situação de violência. Você pode procurar o serviço diretamente, sem
-          passar pelo MPM.
-        </p>
-      </div>
-      <div class="max-w-[30ch]">
-        <a class="saida-rapida botao botao-escuro" href={paginaNeutra} rel="noreferrer">
-          <LogOut size={18} aria-hidden="true" />
-          Sair rápido desta página
-        </a>
-        <p class="mt-2 text-sm">
-          Se alguém mexe no seu celular ou computador, apague este site do histórico depois.
-        </p>
-      </div>
+<aside id="ajuda" class="border-t-8 border-uva bg-white py-14 sm:py-16" aria-labelledby="ajuda-titulo">
+  <div class="moldura grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+    <div class="max-w-[58ch]">
+      <h2 id="ajuda-titulo" class="text-3xl font-extrabold tracking-tight text-uva sm:text-4xl">Precisa de ajuda?</h2>
+      <p class="mt-4 text-lg">
+        Em emergência, ligue 190. O Ligue 180 orienta e recebe denúncias, de graça, 24 horas por dia. Na página de ajuda
+        estão os serviços de BH e Minas Gerais e como falar com o MPM.
+      </p>
+      <Fonte id="ligue180" class="mt-3" />
     </div>
-
-    <ul class="mt-10 grid gap-x-10 gap-y-2 md:grid-cols-2">
-      {
-        canais.map((canal) => (
-          <li class="border-t border-linha py-6">
-            <h3 class="text-xl font-bold text-uva">{canal.titulo}</h3>
-            <p class="mt-2 max-w-[56ch]">{canal.texto}</p>
-            {canal.detalhes && (
-              <ul class="mt-2 space-y-0.5 text-[0.95rem]">
-                {canal.detalhes.map((detalhe) => (
-                  <li>{detalhe}</li>
-                ))}
-              </ul>
-            )}
-            <div class="mt-4 flex flex-wrap gap-2">
-              {canal.telefones.map((telefone) => (
-                <a
-                  class:list={['botao', canal.urgente ? 'botao-principal' : 'botao-claro']}
-                  href={`tel:${telefone.numero}`}
-                >
-                  <Phone size={18} aria-hidden="true" />
-                  {telefone.exibicao}
-                </a>
-              ))}
-            </div>
-            {canal.fonte && <Fonte id={canal.fonte} class="mt-3" />}
-          </li>
-        ))
-      }
-    </ul>
+    <div class="flex flex-wrap gap-3 lg:justify-end">
+      <a class="botao botao-principal" href="tel:190"><Phone size={18} aria-hidden="true" />Ligar 190</a>
+      <a class="botao botao-claro" href="tel:180"><Phone size={18} aria-hidden="true" />Ligar 180</a>
+      <a class="botao botao-escuro" href={paginaAjuda}>
+        Ver todos os canais de ajuda
+        <ArrowRight size={18} aria-hidden="true" />
+      </a>
+    </div>
   </div>
 </aside>
-
-<script>
-  // Saída rápida: troca a página sem deixar este site no botão "voltar" do navegador.
-  const saida = document.querySelector<HTMLAnchorElement>('.saida-rapida');
-  saida?.addEventListener('click', (evento) => {
-    evento.preventDefault();
-    window.location.replace(saida.href);
-  });
-</script>

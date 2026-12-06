@@ -5,9 +5,16 @@ import logo from '../assets/logo-mpm.png';
 import { emailCom, site } from '../config';
 import IconeInstagram from './IconeInstagram.astro';
 import Confirmar from './Confirmar.astro';
+
+interface Props {
+  /** Espaço extra no fim, para o botão fixo de saída rápida não cobrir os links. */
+  espacoInferior?: boolean;
+}
+
+const { espacoInferior = false } = Astro.props;
 ---
 
-<footer id="contato" class="bg-uva py-14 text-white">
+<footer id="contato" class:list={['bg-uva pt-14 text-white', espacoInferior ? 'pb-28' : 'pb-14']}>
   <div class="moldura grid gap-10 md:grid-cols-[1fr_1.2fr_1fr]">
     <div>
       <div class="flex items-center gap-3">
@@ -52,7 +59,7 @@ import Confirmar from './Confirmar.astro';
       </p>
       <div><Confirmar id="dados-institucionais" /></div>
       <p class="mt-6">
-        <a class="font-bold underline hover:text-lilas" href="#inicio">Voltar ao início</a>
+        <a class="font-bold underline hover:text-lilas" href="#principal">Voltar ao topo da página</a>
       </p>
     </div>
   </div>

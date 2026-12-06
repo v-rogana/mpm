@@ -1,8 +1,9 @@
 ---
-import { Copy, GraduationCap, Handshake, MessageCircle } from '@lucide/astro';
+import { CalendarDays, Copy, GraduationCap, Handshake, MessageCircle } from '@lucide/astro';
 import { emailCom, site } from '../config';
 import Fonte from './Fonte.astro';
 import Confirmar from './Confirmar.astro';
+import { fontes } from '../data/fontes';
 
 const caminhos = [
   {
@@ -52,6 +53,19 @@ const caminhos = [
         ))
       }
     </ul>
+
+    <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-3xl bg-papel/70 px-6 py-5">
+      <div class="flex items-center gap-3">
+        <CalendarDays size={26} stroke-width={1.75} aria-hidden="true" class="text-orquidea-escura" />
+        <h3 id="agenda-titulo" class="text-xl font-bold text-uva">Próximos encontros</h3>
+      </div>
+      <p>As datas dos encontros e atividades saem no Instagram do MPM.</p>
+      <div class="flex flex-wrap gap-x-5 gap-y-2">
+        <a class="link" href={site.instagram.perfil}>Ver a agenda no Instagram</a>
+        <a class="link" href={fontes.relatorios.url}>Relatórios mensais</a>
+      </div>
+      <Confirmar id="agenda" class="mt-0" />
+    </div>
 
     <div
       id="contribua"

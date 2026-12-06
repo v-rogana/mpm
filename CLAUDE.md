@@ -18,7 +18,9 @@ Site institucional do Movimento Popular da Mulher (Belo Horizonte). Astro 7 + Ta
 ## Visual
 
 - Cores e fontes estão em `src/styles/global.css` (`@theme`). Não crie cores fora dessa paleta.
-- O título de cartaz (`.cartaz`) é o elemento de destaque. Use com moderação: hoje só na abertura e no bloco “Contribua”.
+- O título de cartaz (`.cartaz`) é o elemento de destaque. Use com moderação: hoje só na abertura, no bloco “Contribua” e no título da página “Nossa história”.
+- Na história, os anos dos capítulos são grandes e cheios (classe `ano-grande`); os anos sem registro aparecem só no contorno (`ano-vazado`). Mantenha esse código: cheio = tem registro, vazado = falta reunir.
+- A página “Preciso de ajuda” mostra primeiro o 190 e os serviços públicos, e só depois o contato com o MPM. Não crie formulário para relatos de violência.
 - Fontes hospedadas no próprio site via Fontsource. Não use Google Fonts por CDN nem embeds de terceiros (YouTube, Google Agenda) sem consentimento.
 
 ## Qualidade
@@ -31,5 +33,6 @@ Site institucional do Movimento Popular da Mulher (Belo Horizonte). Astro 7 + Ta
 ## Onde editar
 
 - Contatos, Pix, modo revisão: `src/config.ts`
-- Eixos: `src/data/eixos.ts` · Trajetória: `src/data/trajetoria.ts` · Ajuda: `src/data/ajuda.ts`
+- Eixos: `src/data/eixos.ts` · História (capítulos e marcos): `src/data/trajetoria.ts` · Ajuda: `src/data/ajuda.ts`
+- Páginas: `src/pages/` (início, `historia`, `preciso-de-ajuda`, 404)
 - Fontes: `src/data/fontes.ts` · Pendências: `src/data/pendencias.ts`

@@ -8,6 +8,8 @@ export type Pendencia = {
   secao: string;
   /** id da seção da página onde o item aparece */
   ancora: string;
+  /** Página onde o item aparece, a partir da raiz do site (ex.: 'historia/'). Sem ela, é a página inicial. */
+  pagina?: string;
   texto: string;
 };
 
@@ -64,14 +66,36 @@ export const pendencias = {
   },
   agenda: {
     secao: 'Agenda',
-    ancora: 'trajetoria',
+    ancora: 'participe',
     texto: 'Próximas datas de encontros, ou o link de uma agenda pública, para mostrar no site.',
   },
   fundacao: {
-    secao: 'Trajetória',
-    ancora: 'trajetoria',
+    secao: 'Nossa história',
+    ancora: 'capitulo-1983',
+    pagina: 'historia/',
     texto:
       'Data de fundação (10 de junho de 1983): vem de documento histórico guardado pela PUC-SP, não de publicação do MPM.',
+  },
+  'historia-imprensa': {
+    secao: 'Nossa história',
+    ancora: 'capitulo-2008',
+    pagina: 'historia/',
+    texto:
+      'Os registros de 2008 a 2014 e de maio de 2025 vêm de notícias (Vermelho, Assembleia Legislativa e Sinpro Minas). Confirmar se o MPM quer mostrá-los e se tem fotos desses momentos.',
+  },
+  memoria: {
+    secao: 'Nossa história',
+    ancora: 'memoria',
+    pagina: 'historia/',
+    texto:
+      'Convite para enviar fotos, documentos e lembranças do movimento: o MPM quer receber esse material? Por qual canal?',
+  },
+  acolhimento: {
+    secao: 'Preciso de ajuda',
+    ancora: 'falar-com-o-mpm',
+    pagina: 'preciso-de-ajuda/',
+    texto:
+      'Texto para quem procura o MPM em busca de apoio. A orientação recebida foi indicar primeiro os canais públicos e acolher quem chegar, sem o MPM sair buscando casos. Confirmar o texto e o canal (Instagram, e-mail ou WhatsApp).',
   },
   whatsapp: {
     secao: 'Contato',

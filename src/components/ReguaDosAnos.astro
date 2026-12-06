@@ -1,0 +1,101 @@
+---
+/**
+ * Régua dos anos: um traço para cada ano desde a fundação.
+ * Em girassol, os períodos (capítulos) que têm registros no site; apagados, os anos que ainda faltam reunir.
+ * Abaixo, os capítulos da história viram atalhos para a linha do tempo.
+ *
+ * Use sobre fundo orquídea com retícula (classe `reticula`).
+ */
+import { capitulos, primeiroAno, ultimoAno } from '../data/trajetoria';
+
+interface Props {
+  /** Página da linha do tempo. Vazio quando a régua já está nela (os atalhos viram âncoras). */
+  destino?: string;
+  class?: string;
+}
+
+const { destino = '', class: classe } = Astro.props;
+
+const anos = Array.from({ length: ultimoAno - primeiroAno + 1 }, (_, i) => primeiroAno + i);
+const capituloDoAno = (ano: number) => capitulos.find((c) => ano >= c.inicio && ano <= c.fim);
+// Anos que ganham legenda embaixo da régua: o primeiro, o último e as viradas de década.
+const comLegenda = (ano: number) => ano === primeiroAno || ano === ultimoAno || ano % 10 === 0;
+
+// Ao passar o mouse ou o foco num capítulo, os anos dele se destacam na régua.
+const destaque = capitulos
+  .map(
+    (c) =>
+      `.regua:has([data-alvo="${c.id}"]:is(:hover,:focus-visible)) [data-capitulo="${c.id}"]{background:#fff;transform:scaleY(1.18)}`,
+  )
+  .join('');
+---
+
+<nav class:list={['regua', classe]} aria-label="Capítulos da nossa história">
+  <div aria-hidden="true">
+    <p class="flex items-baseline justify-between gap-4 text-sm font-bold">
+      <span>Cada traço é um ano</span>
+      <span class="font-display text-base">{primeiroAno} – {ultimoAno}</span>
+    </p>
+
+    <ol class="faixa mt-3 grid h-14 items-end gap-[2px] sm:h-16" style={`grid-template-columns: repeat(${anos.length}, minmax(0, 1fr))`}>
+      {
+        anos.map((ano) => {
+          const capitulo = capituloDoAno(ano);
+          return (
+            <li
+              data-capitulo={capitulo?.id}
+              class:list={[
+                'h-full origin-bottom rounded-[2px] transition-transform duration-200',
+                capitulo ? 'bg-girassol' : 'bg-white/25',
+              ]}
+            />
+          );
+        })
+      }
+    </ol>
+
+    <ol class="mt-2 grid text-xs font-bold sm:text-sm" style={`grid-template-columns: repeat(${anos.length}, minmax(0, 1fr))`}>
+      {
+        anos.map((ano) => (
+          <li
+            class:list={[
+              'whitespace-nowrap',
+              ano === primeiroAno ? 'justify-self-start' : ano === ultimoAno ? 'justify-self-end' : 'justify-self-center',
+              !comLegenda(ano) && 'invisible',
+              comLegenda(ano) && ano % 10 === 0 && ultimoAno - ano < 5 && 'max-sm:invisible',
+            ]}
+          >
+            {comLegenda(ano) ? ano : ''}
+          </li>
+        ))
+      }
+    </ol>
+
+    <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+      <li class="flex items-center gap-2"><span class="inline-block h-4 w-2 rounded-[2px] bg-girassol"></span>Períodos com registros neste site</li>
+      <li class="flex items-center gap-2"><span class="inline-block h-4 w-2 rounded-[2px] bg-white/25"></span>Registros a reunir</li>
+    </ul>
+  </div>
+
+  <ol class="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      capitulos.map((capitulo) => (
+        <li>
+          <a
+            data-alvo={capitulo.id}
+            href={`${destino}#${capitulo.id}`}
+            class="group flex h-full gap-3 rounded-2xl bg-papel p-4 text-tinta no-underline transition-colors hover:bg-white"
+          >
+            <span class="font-display text-3xl leading-none font-extrabold text-uva">{capitulo.rotulo}</span>
+            <span class="text-[0.95rem] leading-snug">
+              <span class="sr-only">{capitulo.periodo}: </span>
+              <span class="group-hover:underline">{capitulo.titulo}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style is:inline set:html={destaque} />

@@ -5,6 +5,7 @@ import { pendencias } from '../data/pendencias';
 import { fontes } from '../data/fontes';
 
 const itens = Object.entries(pendencias);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const externas = Object.values(fontes).filter((fonte) => fonte.tipo === 'externa');
 ---
 
@@ -21,7 +22,7 @@ const externas = Object.values(fontes).filter((fonte) => fonte.tipo === 'externa
         <ol class="mt-6 max-w-[80ch] list-decimal space-y-3 pl-6">
           {itens.map(([id, item]) => (
             <li data-revisao={id}>
-              <a class="font-bold text-uva underline" href={`#${item.ancora}`}>
+              <a class="font-bold text-uva underline" href={'pagina' in item ? `${base}${item.pagina}#${item.ancora}` : `${base}#${item.ancora}`}>
                 {item.secao}
               </a>
               : {item.texto}

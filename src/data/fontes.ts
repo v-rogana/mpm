@@ -97,6 +97,36 @@ export const fontes = {
     data: 'abr. 2012',
     url: 'https://www.senado.gov.br/comissoes/documentos/sscepi/DOC%20VCM%20064.pdf',
   },
+  'vermelho-2008': {
+    tipo: 'externa',
+    nome: 'Vermelho, “Ato público pela preservação do Espaço Mulher”',
+    data: '21 nov. 2008',
+    url: 'https://vermelho.org.br/2008/11/21/ato-publico-pela-preservacao-do-espaco-mulher/',
+  },
+  'almg-2012-04': {
+    tipo: 'externa',
+    nome: 'Assembleia Legislativa de Minas Gerais, Comissão Especial da Violência contra a Mulher',
+    data: '17 abr. 2012',
+    url: 'https://www.almg.gov.br/acompanhe/noticias/arquivos/2012/04/17_comissao_especial_violencia_mulher_diagnostico.html',
+  },
+  'vermelho-2013': {
+    tipo: 'externa',
+    nome: 'Vermelho, “Movimento Popular da Mulher de Belo Horizonte elege nova direção”',
+    data: '22 maio 2013',
+    url: 'https://vermelho.org.br/2013/05/22/movimento-popular-da-mulher-de-belo-horizonte-elege-nova-direcao/',
+  },
+  'sinpro-2014': {
+    tipo: 'externa',
+    nome: 'Sinpro Minas, “Comemoração do Dia Internacional da Mulher”',
+    data: '6 mar. 2014',
+    url: 'https://www.sinprominas.org.br/comemoracao-do-dia-internacional-da-mulher/',
+  },
+  'almg-2025-05': {
+    tipo: 'externa',
+    nome: 'Assembleia Legislativa de Minas Gerais, audiência sobre pobreza menstrual',
+    data: '27 maio 2025',
+    url: 'https://www.almg.gov.br/comunicacao/noticias/arquivos/Mulheres-cobram-efetivacao-de-lei-sobre-pobreza-menstrual/',
+  },
   'pbh-v-conferencia': {
     tipo: 'externa',
     nome: 'Prefeitura de Belo Horizonte, caderno de propostas da V Conferência Municipal de Políticas para as Mulheres',
