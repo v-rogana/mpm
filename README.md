@@ -16,14 +16,12 @@ O site é uma página só, nesta ordem:
 | Campanha | “Em BH, Secretaria da Mulher já!” e a apresentação completa | `src/components/Campanha.astro` |
 | Projetos | Elas Fazem Acontecer, Pé na Escola e materiais do MPM | `src/components/Projetos.astro` |
 | Participe | Como entrar em contato, levar o Pé na Escola, propor parceria e doar pelo Pix | `src/components/Participe.astro` |
-| Agenda | Próximos encontros (por enquanto, aviso e link para o Instagram) | `src/components/Agenda.astro` |
-| Onde buscar ajuda | Saída rápida, 190 e serviços públicos | `src/components/Ajuda.astro`, dados em `src/data/ajuda.ts` |
 | Contato | E-mail, Instagram e WhatsApp | `src/components/Contato.astro` |
 | Rodapé | Transparência e voltar ao topo | `src/components/Rodape.astro` |
 
 Contatos, chave Pix e o **modo revisão** ficam em `src/config.ts`.
 
-A linha do tempo da história está guardada para depois, sem publicar: veja “História guardada para depois” em [`REVISAO.md`](REVISAO.md).
+Guardados para depois, fora da página: a linha do tempo da história, a agenda e a seção “Onde buscar ajuda” (com a saída rápida). Veja “Guardado para depois” em [`REVISAO.md`](REVISAO.md).
 
 ### De onde vem cada informação
 
@@ -60,23 +58,18 @@ Os testes ficam em `tests/site.spec.ts` e usam [Playwright](https://playwright.d
 - cabeçalho numa linha só a partir de 1280 px e botões da abertura fora da foto (de 1024 a 1920 px);
 - a ordem das seções, os quatro eixos de atuação e a diretoria;
 - nenhum selo de fonte nem caixa “A confirmar” na página;
-- 190 antes dos outros serviços na seção de ajuda e os três contatos do MPM;
+- os três contatos do MPM;
 - menu do celular (abre, fecha com Esc, devolve o foco);
-- botões de copiar a chave Pix e saída rápida (botão e Shift três vezes);
+- os dois botões de copiar a chave Pix;
 - links internos e a página 404.
 
 A checagem automática encontra parte dos problemas de acessibilidade, não todos. Teste também com teclado e leitor de tela antes de publicar mudanças grandes.
 
 ## Publicação
 
-O workflow `.github/workflows/site.yml` roda os testes em todo push e pull request. Quando o GitHub Pages estiver ativado (**Settings > Pages > Source: GitHub Actions**), ele publica duas versões lado a lado:
+O workflow `.github/workflows/site.yml` roda os testes em todo push e pull request. Um push na `main` que passe nos testes publica o site em https://v-rogana.github.io/mpm/ (precisa do GitHub Pages ativado em **Settings > Pages > Source: GitHub Actions**).
 
-| Versão | Branch | Endereço |
-| --- | --- | --- |
-| Atual | `main` | https://v-rogana.github.io/mpm/ |
-| Nova, em construção | `nova-versao` | https://v-rogana.github.io/mpm/nova/ |
-
-Um push em qualquer uma das duas branches que passe nos testes atualiza o site. Quando a nova versão for aprovada, junte a `nova-versao` na `main` e apague a branch: a main volta a publicar só uma versão.
+Para testar uma proposta grande sem mexer no site publicado, crie uma branch chamada `nova-versao`: o workflow publica essa branch em https://v-rogana.github.io/mpm/nova/, ao lado da versão da main. Quando a proposta for aprovada, junte a `nova-versao` na `main` e apague a branch: a main volta a publicar só uma versão.
 
 Para usar um domínio próprio, troque `site` e apague `base` em `astro.config.mjs`.
 

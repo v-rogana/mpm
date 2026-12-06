@@ -22,11 +22,6 @@ export const site = {
    */
   pendenciasNoTexto: false,
 
-  /**
-   * Endereço da versão publicada hoje. Enquanto esta for a nova versão em construção
-   * (branch nova-versao), a faixa do topo leva para lá. Apague ao juntar na main.
-   */
-  versaoAtual: 'https://v-rogana.github.io/mpm/',
 
   instagram: {
     usuario: 'mpm_bh',

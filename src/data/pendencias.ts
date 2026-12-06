@@ -20,11 +20,6 @@ export const pendencias = {
     ancora: 'eixos',
     texto: 'Banco de currículos: qual a situação atual da iniciativa? O texto segue a publicação dos eixos no Instagram.',
   },
-  agenda: {
-    secao: 'Agenda',
-    ancora: 'agenda',
-    texto: 'Próximas datas de encontros, ou o link de uma agenda pública, para mostrar na seção Agenda.',
-  },
   logo: {
     secao: 'Imagens',
     ancora: 'inicio',

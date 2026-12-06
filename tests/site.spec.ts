@@ -63,7 +63,7 @@ for (const largura of [1024, 1280, 1366, 1440, 1536, 1920]) {
 test('mostra as seções da página na ordem combinada com o MPM', async ({ page }) => {
   await page.goto('./');
   const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((el) => el.id));
-  expect(ids).toEqual(['inicio', 'quem-somos', 'eixos', 'campanha', 'projetos', 'participe', 'agenda', 'ajuda', 'contato']);
+  expect(ids).toEqual(['inicio', 'quem-somos', 'eixos', 'campanha', 'projetos', 'participe', 'contato']);
 });
 
 test('mostra os quatro eixos de atuação publicados pelo MPM', async ({ page }) => {
@@ -121,36 +121,6 @@ for (const botao of ['Copiar chave Pix', 'Copiar chave Pix do MPM']) {
     expect(copiado).toBe('movimentopopulardamulher@gmail.com');
   });
 }
-
-test('saída rápida troca a página sem deixar o site no histórico', async ({ page }) => {
-  await page.route('https://www.google.com/**', (rota) =>
-    rota.fulfill({ contentType: 'text/html', body: '<title>Previsão do tempo</title>' }),
-  );
-  await page.goto('./');
-  const historicoAntes = await page.evaluate(() => history.length);
-  await page.getByRole('link', { name: 'Sair rápido desta página' }).click();
-  await page.waitForURL(/google\.com/);
-  expect(await page.evaluate(() => history.length)).toBe(historicoAntes);
-});
-
-test('saída rápida também funciona com Shift três vezes', async ({ page }) => {
-  await page.route('https://www.google.com/**', (rota) =>
-    rota.fulfill({ contentType: 'text/html', body: '<title>Previsão do tempo</title>' }),
-  );
-  await page.goto('./');
-  for (let i = 0; i < 3; i++) await page.keyboard.press('Shift');
-  await page.waitForURL(/google\.com/);
-});
-
-test('a ajuda mostra o 190 antes dos outros serviços e leva aos contatos do MPM', async ({ page }) => {
-  await page.goto('./');
-  const ajuda = page.locator('#ajuda');
-  const textos = await ajuda.locator('h3').allTextContents();
-  expect(textos[0]).toBe('Emergência ou risco imediato');
-  await expect(ajuda.getByRole('link', { name: 'Ligar 190' })).toBeVisible();
-  await expect(ajuda.getByRole('link', { name: 'De acordo com a Prefeitura de Belo Horizonte' })).toBeVisible();
-  await expect(ajuda.getByRole('link', { name: 'veja nossos contatos' })).toHaveAttribute('href', '#contato');
-});
 
 test('a seção de contato traz e-mail, Instagram e WhatsApp', async ({ page }) => {
   await page.goto('./');
