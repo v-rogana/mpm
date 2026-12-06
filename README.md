@@ -64,7 +64,14 @@ A checagem automática encontra parte dos problemas de acessibilidade, não todo
 
 ## Publicação
 
-O workflow `.github/workflows/site.yml` roda os testes em todo push e pull request. Quando o GitHub Pages estiver ativado (**Settings > Pages > Source: GitHub Actions**), cada push na `main` que passar nos testes publica o site em `https://v-rogana.github.io/mpm/`.
+O workflow `.github/workflows/site.yml` roda os testes em todo push e pull request. Quando o GitHub Pages estiver ativado (**Settings > Pages > Source: GitHub Actions**), ele publica duas versões lado a lado:
+
+| Versão | Branch | Endereço |
+| --- | --- | --- |
+| Atual | `main` | https://v-rogana.github.io/mpm/ |
+| Nova, em construção | `nova-versao` | https://v-rogana.github.io/mpm/nova/ |
+
+Um push em qualquer uma das duas branches que passe nos testes atualiza o site. Quando a nova versão for aprovada, junte a `nova-versao` na `main` e apague a branch: a main volta a publicar só uma versão.
 
 Para usar um domínio próprio, troque `site` e apague `base` em `astro.config.mjs`.
 

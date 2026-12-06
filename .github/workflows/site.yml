@@ -1,17 +1,27 @@
 name: Site
 
-# Testa todo push e pull request. Publica no GitHub Pages quando:
-#   1. o push é na branch main,
-#   2. os testes passaram, e
-#   3. o GitHub Pages está ativado no repositório (Settings > Pages > Source: GitHub Actions).
+# Testa todo push e pull request.
+#
+# Publica no GitHub Pages duas versões do site, lado a lado:
+#   - a atual, da branch main ............ https://v-rogana.github.io/mpm/
+#   - a nova, da branch nova-versao ...... https://v-rogana.github.io/mpm/nova/
+#
+# Só a branch main pode publicar (regra do ambiente github-pages). Por isso, um push na
+# nova-versao roda os testes e depois pede uma nova publicação à main, que compila as duas.
+# Se a branch nova-versao for apagada, a main volta a publicar só a versão atual.
+#
+# Para publicar, o GitHub Pages precisa estar ativado (Settings > Pages > Source: GitHub Actions).
 on:
   push:
-    branches: [main]
+    branches: [main, nova-versao]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
+
+env:
+  BRANCH_NOVA: nova-versao
 
 jobs:
   testes:
@@ -25,7 +35,6 @@ jobs:
           cache: npm
       # `npm install` em vez de `npm ci`: o lock gerado no Windows não registra algumas
       # dependências opcionais de WebAssembly que o npm exige no Linux (bug conhecido do npm).
-      # A action oficial do Astro, usada na publicação, também instala assim.
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm run build
@@ -38,14 +47,75 @@ jobs:
           path: playwright-report/
           retention-days: 14
 
+  pedir-publicacao:
+    name: Pedir publicação à main
+    needs: testes
+    if: github.event_name == 'push' && github.ref_name == 'nova-versao' && github.event.repository.has_pages
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run site.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   compilar-pages:
-    name: Compilar para o GitHub Pages
+    name: Compilar as duas versões
     needs: testes
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.event.repository.has_pages
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: withastro/action@v6
+      - name: Baixar a versão atual (main)
+        uses: actions/checkout@v7
+        with:
+          path: atual
+
+      - name: Ver se existe a nova versão
+        id: nova
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/branches/$BRANCH_NOVA" --silent 2>/dev/null; then
+            echo "existe=true" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Baixar a nova versão
+        if: steps.nova.outputs.existe == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.BRANCH_NOVA }}
+          path: nova
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: '*/package-lock.json'
+
+      - name: Compilar a versão atual
+        working-directory: atual
+        run: |
+          npm install --no-audit --no-fund
+          npx astro build
+
+      - name: Compilar a nova versão
+        if: steps.nova.outputs.existe == 'true'
+        working-directory: nova
+        env:
+          BASE_PATH: /mpm/nova
+        run: |
+          npm install --no-audit --no-fund
+          npx astro build
+
+      - name: Juntar as duas versões
+        run: |
+          mkdir site
+          cp -r atual/dist/. site/
+          if [ -d nova/dist ]; then cp -r nova/dist site/nova; fi
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
 
   publicar:
     name: Publicar
