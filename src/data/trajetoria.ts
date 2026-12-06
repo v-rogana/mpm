@@ -1,4 +1,8 @@
 /**
+ * GUARDADO PARA DEPOIS: a linha do tempo saiu do site a pedido do MPM até que as
+ * informações históricas sejam levantadas e confirmadas com outras integrantes.
+ * A página pronta está em src/pages/_historia.astro (o "_" faz o Astro não publicá-la).
+ *
  * A história do MPM, em capítulos, do mais antigo ao mais recente.
  *
  * Cada marco aponta a fonte. Marcos com fonte externa aparecem marcados no site.
@@ -9,7 +13,6 @@
  * certo, em ordem de data. Se o ano não couber em nenhum capítulo, crie um novo.
  */
 import type { FonteId } from './fontes';
-import type { PendenciaId } from './pendencias';
 
 export type Marco = {
   quando: string;
@@ -18,7 +21,6 @@ export type Marco = {
   titulo: string;
   texto: string;
   fonte: FonteId;
-  confirmar?: PendenciaId;
 };
 
 export type Capitulo = {
@@ -31,7 +33,6 @@ export type Capitulo = {
   inicio: number;
   fim: number;
   titulo: string;
-  confirmar?: PendenciaId;
   marcos: Marco[];
 };
 
@@ -51,7 +52,6 @@ export const capitulos: Capitulo[] = [
         texto:
           'Documento histórico registra a fundação do MPM em 10 de junho de 1983, como entidade de mulheres de caráter civil, apartidário e sem fins lucrativos.',
         fonte: 'puc-sp',
-        confirmar: 'fundacao',
       },
       {
         quando: 'Anos 1980',
@@ -70,7 +70,6 @@ export const capitulos: Capitulo[] = [
     inicio: 2008,
     fim: 2014,
     titulo: 'Por espaços, leis e direitos, nas comissões e nas ruas',
-    confirmar: 'historia-imprensa',
     marcos: [
       {
         quando: 'nov. 2008',

@@ -1,0 +1,55 @@
+---
+/**
+ * Chave Pix visível com botão de copiar.
+ * O botão só aparece se o navegador permitir copiar; sem ele, a chave continua visível para copiar à mão.
+ */
+import { Copy } from '@lucide/astro';
+import { site } from '../config';
+
+interface Props {
+  /** Texto do botão. */
+  rotulo?: string;
+  /** Use "escuro" sobre fundo uva. */
+  tema?: 'claro' | 'escuro';
+  class?: string;
+}
+
+const { rotulo = 'Copiar chave Pix', tema = 'claro', class: classe } = Astro.props;
+const id = `chave-pix-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div class:list={['copiar-pix-bloco', classe]}>
+  <p class:list={['text-[0.95rem]', tema === 'escuro' ? 'text-lilas' : '']}>Chave Pix ({site.pix.tipo}):</p>
+  <p class:list={['mt-0.5 font-bold break-all sm:text-lg', tema === 'escuro' ? 'text-white' : 'text-uva']} id={id}>
+    {site.pix.chave}
+  </p>
+  <button
+    type="button"
+    class:list={['copiar-pix botao mt-3 hidden', tema === 'escuro' ? 'botao-principal' : 'botao-escuro']}
+    data-chave={site.pix.chave}
+    aria-describedby={id}
+  >
+    <Copy size={18} aria-hidden="true" />
+    <span>{rotulo}</span>
+  </button>
+  <p class:list={['aviso-pix mt-2 text-sm font-bold', tema === 'escuro' ? 'text-girassol' : 'text-uva']} role="status" aria-live="polite"></p>
+</div>
+
+<script>
+  if (navigator.clipboard) {
+    for (const bloco of document.querySelectorAll<HTMLElement>('.copiar-pix-bloco')) {
+      const botao = bloco.querySelector<HTMLButtonElement>('.copiar-pix');
+      const aviso = bloco.querySelector<HTMLElement>('.aviso-pix');
+      if (!botao) continue;
+      botao.classList.remove('hidden');
+      botao.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(botao.dataset.chave ?? '');
+          if (aviso) aviso.textContent = 'Chave Pix copiada. Cole no app do seu banco.';
+        } catch {
+          if (aviso) aviso.textContent = 'Não deu para copiar automaticamente. Selecione a chave acima e copie.';
+        }
+      });
+    }
+  }
+</script>

@@ -1,0 +1,42 @@
+---
+/**
+ * Agenda do MPM. Fica na página mesmo sem datas, a pedido do movimento.
+ * Para publicar encontros, preencha `encontros` com data, título e local confirmados pelo MPM.
+ */
+import { site } from '../config';
+
+const encontros: { data: string; titulo: string; local?: string }[] = [];
+---
+
+<section id="agenda" class="moldura py-16 sm:py-20" aria-labelledby="agenda-titulo">
+  <div class="grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-start">
+    <h2 id="agenda-titulo" class="text-4xl font-extrabold tracking-tight text-uva sm:text-5xl">Agenda</h2>
+
+    {
+      encontros.length > 0 ? (
+        <ul class="divide-y divide-linha border-y border-linha">
+          {encontros.map((encontro) => (
+            <li class="grid gap-1 py-4 sm:grid-cols-[10rem_1fr]">
+              <p class="font-bold text-orquidea-escura">{encontro.data}</p>
+              <div>
+                <p class="text-lg font-bold text-uva">{encontro.titulo}</p>
+                {encontro.local && <p>{encontro.local}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="rounded-3xl border-2 border-dashed border-orquidea/50 p-6 sm:p-8">
+          <p class="font-display text-xl font-bold text-uva">As próximas datas de encontros e atividades vão aparecer aqui.</p>
+          <p class="mt-2">
+            Enquanto isso, as novidades saem primeiro no{' '}
+            <a class="link" href={site.instagram.perfil}>
+              nosso Instagram
+            </a>
+            .
+          </p>
+        </div>
+      )
+    }
+  </div>
+</section>

@@ -1,7 +1,7 @@
 ---
 /**
  * Marca no próprio texto um ponto que o MPM ainda precisa confirmar.
- * Só aparece com `modoRevisao: true` em src/config.ts.
+ * Só aparece com `modoRevisao` e `pendenciasNoTexto` ligados em src/config.ts.
  */
 import { site } from '../config';
 import { pendencias, type PendenciaId } from '../data/pendencias';
@@ -16,7 +16,7 @@ const pendencia = pendencias[id];
 ---
 
 {
-  site.modoRevisao && (
+  site.modoRevisao && site.pendenciasNoTexto && (
     <span class:list={['pendencia', classe]} data-pendencia={id}>
       <strong>A confirmar:</strong>
       <span>{pendencia.texto}</span>

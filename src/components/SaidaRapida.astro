@@ -2,16 +2,19 @@
 /**
  * Botão de saída rápida, para quem precisa fechar o site sem chamar atenção.
  * Troca a página por uma busca neutra sem deixar este site no botão "voltar".
- * Com `fixo`, fica no canto da tela e também responde à tecla Shift apertada três vezes.
+ * Com `atalho`, a tecla Shift apertada três vezes faz o mesmo (use em um botão por página).
  */
 import { LogOut } from '@lucide/astro';
 
 interface Props {
+  /** Fica no canto da tela, sempre visível. */
   fixo?: boolean;
+  /** Ativa o atalho de teclado (Shift três vezes). Padrão: ligado quando `fixo`. */
+  atalho?: boolean;
   class?: string;
 }
 
-const { fixo = false, class: classe } = Astro.props;
+const { fixo = false, atalho = fixo, class: classe } = Astro.props;
 const paginaNeutra = 'https://www.google.com/search?q=previs%C3%A3o+do+tempo';
 ---
 
@@ -23,7 +26,7 @@ const paginaNeutra = 'https://www.google.com/search?q=previs%C3%A3o+do+tempo';
   ]}
   href={paginaNeutra}
   rel="noreferrer"
-  data-atalho={fixo ? 'shift' : undefined}
+  data-atalho={atalho ? 'shift' : undefined}
 >
   <LogOut size={18} aria-hidden="true" />
   Sair rápido desta página

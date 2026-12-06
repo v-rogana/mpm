@@ -1,7 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
 import fotoColetiva from '../assets/mulheres-do-mpm.webp';
-import Confirmar from './Confirmar.astro';
 
 // A foto coletiva é recortada pelo contorno das cabeças, como nas artes do MPM no Instagram.
 const foto = await getImage({ src: fotoColetiva, width: 1080, format: 'webp', quality: 82 });
@@ -21,10 +20,9 @@ const foto = await getImage({ src: fotoColetiva, width: 1080, format: 'webp', qu
       <a class="botao botao-principal" href="#participe">Faça parte do movimento</a>
       <a class="botao botao-claro" href="#contribua">Contribua com o MPM</a>
     </div>
-    <Confirmar id="fotos" class="mt-6 max-w-md" />
   </div>
 
-  <figure class="foto-coletiva relative mt-8 lg:absolute lg:right-0 lg:bottom-0 lg:mt-0 lg:w-[min(64vw,1000px)]">
+  <figure class="foto-coletiva relative mt-8 lg:absolute lg:right-0 lg:bottom-0 lg:mt-0">
     <svg class="block h-auto w-full" viewBox="0 825 1080 525" role="img" aria-labelledby="foto-coletiva-titulo">
       <title id="foto-coletiva-titulo">
         Mulheres de várias idades do Movimento Popular da Mulher, sorrindo e segurando a bandeira do movimento
@@ -45,9 +43,14 @@ const foto = await getImage({ src: fotoColetiva, width: 1080, format: 'webp', qu
 <div aria-hidden="true" class="h-2.5 bg-[repeating-linear-gradient(125deg,var(--color-girassol)_0_12px,#f3ac39_12px_15px)]"></div>
 
 <style>
-  /* Suaviza a borda esquerda da foto no desktop, onde ela não encosta na lateral da tela. */
+  /*
+   * No desktop, a foto fica no canto direito e começa depois da coluna de texto (a margem da moldura,
+   * mais 1.5rem de respiro, mais ~32rem do texto e dos botões). Assim os botões nunca cobrem ninguém.
+   * A borda esquerda é suavizada porque a foto não encosta na lateral da tela.
+   */
   @media (min-width: 64rem) {
     .foto-coletiva {
+      width: min(1000px, calc(100% - max(0px, (100% - 72rem) / 2) - 34rem));
       mask-image: linear-gradient(to right, transparent 0, #000 9%);
     }
   }

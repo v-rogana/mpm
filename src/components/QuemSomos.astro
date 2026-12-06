@@ -1,60 +1,79 @@
 ---
-import Fonte from './Fonte.astro';
-import Confirmar from './Confirmar.astro';
+import { conselhoFiscal, diretoria, gestao } from '../data/diretoria';
+
+const conselhos = [
+  {
+    nome: 'Conselho Municipal dos Direitos da Mulher de BH',
+    texto: 'Participamos das reuniões que discutem orçamento para mulheres e a agenda de enfrentamento à violência.',
+  },
+  {
+    nome: 'COMPIR-BH',
+    texto: 'Nossas conselheiras representam o MPM em defesa de uma BH mais atenta às desigualdades raciais.',
+  },
+];
+
+const listar = (nomes: string[]) =>
+  nomes.length > 1 ? `${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)}` : (nomes[0] ?? '');
 ---
 
 <section id="quem-somos" class="moldura py-16 sm:py-24" aria-labelledby="quem-somos-titulo">
-  <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-    <h2 id="quem-somos-titulo" class="text-4xl font-extrabold tracking-tight text-uva sm:text-5xl">Quem somos</h2>
+  <div class="grid gap-x-16 gap-y-12 lg:grid-cols-[1.35fr_1fr]">
+    <div>
+      <h2 id="quem-somos-titulo" class="rotulo text-orquidea-escura">Quem somos</h2>
+      <p class="mt-4 font-display text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.08] font-extrabold tracking-tight text-uva">
+        Somos um movimento de mulheres que luta pela <span class="grifo">garantia dos nossos direitos.</span>
+      </p>
+      <div class="mt-8 grid gap-5 text-lg sm:grid-cols-2 sm:gap-8">
+        <p>
+          Divididas em quatro eixos de atuação, estamos comprometidas com a defesa de um mundo sem violências, em que
+          meninas e mulheres estejam fortalecidas econômica e socialmente.
+        </p>
+        <p>
+          O Movimento Popular da Mulher atua em BH e região metropolitana e funciona como uma alternativa para ampliar
+          a defesa de direitos de meninas e mulheres na cidade e para nos aproximarmos das mulheres que vivem violações
+          de direitos.
+        </p>
+      </div>
+    </div>
 
-    <div class="max-w-[62ch] space-y-5 text-lg">
-      <p class="text-xl font-bold text-uva sm:text-2xl sm:leading-snug">
-        Somos um movimento de mulheres que luta pela garantia dos nossos direitos.
-      </p>
-      <p>
-        Divididas em quatro eixos de atuação, estamos comprometidas com a defesa de um mundo sem violências, em que meninas
-        e mulheres estejam fortalecidas econômica e socialmente.
-      </p>
-      <p>
-        O Movimento Popular da Mulher atua em BH e região metropolitana e funciona como uma alternativa para ampliar a
-        defesa de direitos de meninas e mulheres na cidade e para nos aproximarmos das mulheres que vivem violações de
-        direitos.
-      </p>
-      <Fonte id="ig-faca-parte" />
+    <div class="self-end">
+      <h3 class="text-2xl font-bold text-uva">Onde levamos a nossa voz</h3>
+      <ul class="mt-5 space-y-5">
+        {
+          conselhos.map((conselho) => (
+            <li class="border-l-4 border-girassol pl-5">
+              <p class="font-display text-lg leading-snug font-bold text-uva">{conselho.nome}</p>
+              <p class="mt-1">{conselho.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 
-  <div class="mt-14 grid gap-8 border-t border-linha pt-10 md:grid-cols-2">
-    <div>
-      <h3 class="text-2xl font-bold text-uva">Onde levamos a nossa voz</h3>
-      <ul class="mt-4 space-y-4">
-        <li>
-          <p class="font-bold">Conselho Municipal dos Direitos da Mulher de BH</p>
-          <p>Participamos das reuniões que discutem orçamento para mulheres e a agenda de enfrentamento à violência.</p>
-          <Fonte id="ig-conselho" class="mt-1" />
-        </li>
-        <li>
-          <p class="font-bold">COMPIR-BH</p>
-          <p>Nossas conselheiras representam o MPM em defesa de uma BH mais atenta às desigualdades raciais.</p>
-          <Fonte id="ig-novembro-negro" class="mt-1" />
-        </li>
-      </ul>
+  <div class="mt-16 rounded-[2rem] bg-uva p-6 text-white sm:p-10">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+      <h3 class="text-3xl font-extrabold tracking-tight">Diretoria executiva</h3>
+      <p class="rotulo text-lilas">Gestão {gestao}</p>
     </div>
 
-    <div>
-      <h3 class="text-2xl font-bold text-uva">Diretoria</h3>
-      <ul class="mt-4 divide-y divide-linha border-y border-linha">
-        <li class="py-3">
-          <p class="font-bold">Laura Farias</p>
-          <p>Presidenta</p>
-          <Fonte id="cmbh-2025-11" class="mt-1" />
-        </li>
-        <li class="py-3">
-          <p class="font-bold">Ciano Pina Vaz</p>
-          <p>Segunda secretária</p>
-        </li>
-      </ul>
-      <Confirmar id="diretoria" />
+    <ul class="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        diretoria.map((pessoa) => (
+          <li class="border-t border-white/25 pt-4">
+            <p class="rotulo text-girassol">{pessoa.cargo}</p>
+            <p class="mt-1.5 font-display text-xl leading-snug font-bold">{pessoa.nome}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-10 grid gap-x-10 gap-y-2 border-t border-white/25 pt-6 lg:grid-cols-[13rem_1fr]">
+      <h4 class="text-lg font-bold">Conselho fiscal</h4>
+      <div class="space-y-1 text-lilas">
+        <p>{listar(conselhoFiscal.efetivas)}.</p>
+        <p>Suplentes: {listar(conselhoFiscal.suplentes)}.</p>
+      </div>
     </div>
   </div>
 </section>

@@ -1,21 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import { Mail, MessageCircle } from '@lucide/astro';
 import logo from '../assets/logo-mpm.png';
-import { emailCom, site } from '../config';
-import IconeInstagram from './IconeInstagram.astro';
-import Confirmar from './Confirmar.astro';
-
-interface Props {
-  /** Espaço extra no fim, para o botão fixo de saída rápida não cobrir os links. */
-  espacoInferior?: boolean;
-}
-
-const { espacoInferior = false } = Astro.props;
+import { emailCom } from '../config';
 ---
 
-<footer id="contato" class:list={['bg-uva pt-14 text-white', espacoInferior ? 'pb-28' : 'pb-14']}>
-  <div class="moldura grid gap-10 md:grid-cols-[1fr_1.2fr_1fr]">
+<footer class="bg-uva py-12 text-white">
+  <div class="moldura flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
     <div>
       <div class="flex items-center gap-3">
         <Image src={logo} alt="" width={56} height={56} class="size-14 rounded-full" />
@@ -25,40 +15,13 @@ const { espacoInferior = false } = Astro.props;
       <p class="mt-1 text-lilas">Há mais de 40 anos na luta. Por um feminismo popular.</p>
     </div>
 
-    <div>
-      <h2 class="text-2xl font-bold">Fale com o MPM</h2>
-      <ul class="mt-4 space-y-3">
-        <li>
-          <a class="inline-flex items-center gap-2 underline hover:text-lilas" href={site.instagram.mensagem}>
-            <IconeInstagram size={20} />
-            Mensagem no Instagram @{site.instagram.usuario}
-          </a>
-        </li>
-        <li>
-          <a class="inline-flex items-center gap-2 break-all underline hover:text-lilas" href={`mailto:${site.email}`}>
-            <Mail size={20} aria-hidden="true" class="shrink-0" />
-            {site.email}
-          </a>
-        </li>
-        <li>
-          <a class="inline-flex items-center gap-2 underline hover:text-lilas" href={`https://wa.me/${site.whatsapp.numero}`}>
-            <MessageCircle size={20} aria-hidden="true" />
-            WhatsApp {site.whatsapp.exibicao}
-          </a>
-          <div><Confirmar id="whatsapp" /></div>
-        </li>
-      </ul>
-    </div>
-
-    <div>
-      <h2 class="text-2xl font-bold">Transparência</h2>
-      <p class="mt-4">
+    <div class="space-y-3 md:text-right">
+      <p>
         <a class="underline hover:text-lilas" href={emailCom('Solicitação de documentos institucionais do MPM')}>
-          Pedir estatuto, composição da diretoria ou prestação de contas
+          Pedir estatuto ou prestação de contas
         </a>
       </p>
-      <div><Confirmar id="dados-institucionais" /></div>
-      <p class="mt-6">
+      <p>
         <a class="font-bold underline hover:text-lilas" href="#principal">Voltar ao topo da página</a>
       </p>
     </div>

@@ -1,11 +1,11 @@
 ---
+// Rascunho guardado: a linha do tempo volta quando o MPM confirmar as informações históricas.
 import { Mail, PenLine } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import ReguaDosAnos from '../components/ReguaDosAnos.astro';
 import Fonte from '../components/Fonte.astro';
-import Confirmar from '../components/Confirmar.astro';
 import IconeInstagram from '../components/IconeInstagram.astro';
 import { emailCom, site } from '../config';
 import { fontes } from '../data/fontes';
@@ -25,7 +25,7 @@ const periodoDaLacuna = (l: Lacuna) => (l.inicio === l.fim ? `${l.inicio}` : `${
   titulo="Nossa história | Movimento Popular da Mulher"
   descricao="A trajetória do Movimento Popular da Mulher em Belo Horizonte, da luta pelas delegacias e conselhos da mulher nos anos 1980 à campanha pela Secretaria da Mulher."
 >
-  <Cabecalho atual="historia" />
+  <Cabecalho />
   <main id="principal">
     <section class="reticula text-white" aria-labelledby="historia-titulo">
       <div class="moldura pt-12 pb-10 sm:pt-16 sm:pb-14">
@@ -59,7 +59,6 @@ const periodoDaLacuna = (l: Lacuna) => (l.inicio === l.fim ? `${l.inicio}` : `${
                 <h2 id={`${trecho.capitulo.id}-titulo`} class="mt-3 text-2xl leading-tight font-extrabold text-uva sm:text-[1.75rem]">
                   {trecho.capitulo.titulo}
                 </h2>
-                {trecho.capitulo.confirmar && <Confirmar id={trecho.capitulo.confirmar} />}
               </header>
 
               <ol class="marcos">
@@ -72,7 +71,6 @@ const periodoDaLacuna = (l: Lacuna) => (l.inicio === l.fim ? `${l.inicio}` : `${
                       <h3 class="mt-0.5 text-xl leading-snug font-bold text-uva">{marco.titulo}</h3>
                       <p class="mt-1.5 max-w-[62ch]">{marco.texto}</p>
                       <Fonte id={marco.fonte} class="mt-2" />
-                      {marco.confirmar && <Confirmar id={marco.confirmar} />}
                     </article>
                   </li>
                 ))}
@@ -132,7 +130,6 @@ const periodoDaLacuna = (l: Lacuna) => (l.inicio === l.fim ? `${l.inicio}` : `${
               Enviar por e-mail
             </a>
           </div>
-          <Confirmar id="memoria" />
         </div>
       </div>
     </section>

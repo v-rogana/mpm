@@ -17,6 +17,12 @@ export const site = {
   modoRevisao: true,
 
   /**
+   * Mostra as caixas "A confirmar" no meio do texto. Desligado a pedido do MPM, para a página
+   * ficar limpa: no modo revisão, os pontos pendentes aparecem só na lista do fim da página.
+   */
+  pendenciasNoTexto: false,
+
+  /**
    * Endereço da versão publicada hoje. Enquanto esta for a nova versão em construção
    * (branch nova-versao), a faixa do topo leva para lá. Apague ao juntar na main.
    */
@@ -36,7 +42,7 @@ export const site = {
     chave: 'movimentopopulardamulher@gmail.com',
   },
 
-  // Número trazido do modelo anterior. Não aparece no Instagram: ver pendência "whatsapp".
+  // Número oficial confirmado pelo MPM.
   whatsapp: {
     numero: '5531997206963',
     exibicao: '(31) 99720-6963',

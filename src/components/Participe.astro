@@ -1,75 +1,44 @@
 ---
-import { CalendarDays, Copy, GraduationCap, Handshake, MessageCircle } from '@lucide/astro';
-import { emailCom, site } from '../config';
-import Fonte from './Fonte.astro';
-import Confirmar from './Confirmar.astro';
-import { fontes } from '../data/fontes';
-
-const caminhos = [
-  {
-    icone: MessageCircle,
-    titulo: 'Venha para o movimento',
-    texto: 'Mande uma mensagem no privado do nosso Instagram e conte um pouco sobre você.',
-    acao: 'Mandar mensagem no Instagram',
-    href: site.instagram.mensagem,
-  },
-  {
-    icone: GraduationCap,
-    titulo: 'Leve o debate para sua escola ou universidade',
-    texto: 'Conte de qual escola ou universidade você faz parte e qual tema gostaria de trabalhar.',
-    acao: 'Escrever sobre o Pé na Escola',
-    href: emailCom('Convite para o projeto Pé na Escola'),
-  },
-  {
-    icone: Handshake,
-    titulo: 'Proponha uma parceria',
-    texto: 'Empresas, sindicatos e organizações podem somar com o MPM, por exemplo na capacitação e no banco de currículos.',
-    acao: 'Escrever com uma proposta',
-    href: emailCom('Proposta de parceria com o MPM'),
-  },
-];
+import { emailCom } from '../config';
+import CopiarPix from './CopiarPix.astro';
 ---
 
 <section id="participe" class="bg-lilas py-16 sm:py-24" aria-labelledby="participe-titulo">
   <div class="moldura">
     <div class="max-w-[52ch]">
       <h2 id="participe-titulo" class="text-4xl font-extrabold tracking-tight text-uva sm:text-5xl">
-        Faça parte do Movimento Popular da Mulher
+        Participe do movimento
       </h2>
       <p class="mt-4 text-xl">Estamos esperando por você! Vamos juntas.</p>
     </div>
 
-    <ul class="mt-10 grid gap-5 md:grid-cols-3">
-      {
-        caminhos.map(({ icone: Icone, titulo, texto, acao, href }) => (
-          <li class="flex flex-col rounded-3xl bg-papel p-6">
-            <Icone size={30} stroke-width={1.75} aria-hidden="true" class="text-orquidea-escura" />
-            <h3 class="mt-4 text-xl leading-snug font-bold text-uva">{titulo}</h3>
-            <p class="mt-2">{texto}</p>
-            <a class="link mt-auto pt-5" href={href}>
-              {acao}
-            </a>
-          </li>
-        ))
-      }
+    <ul class="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-3">
+      <li class="flex flex-col border-t-4 border-uva pt-5">
+        <h3 class="text-xl leading-snug font-bold text-uva">Entre em contato conosco</h3>
+        <p class="mt-2">Quer fazer parte do MPM? Fale com a gente pelo canal que preferir: e-mail, Instagram ou WhatsApp.</p>
+        <a class="link mt-auto pt-5" href="#contato">Ver nossos contatos</a>
+      </li>
+      <li class="flex flex-col border-t-4 border-uva pt-5">
+        <h3 class="text-xl leading-snug font-bold text-uva">Pé na Escola</h3>
+        <p class="mt-2">
+          <a class="link" href="#pe-na-escola">Conheça nossa atuação nas escolas</a> e entre em contato conosco para
+          convidar o MPM a realizar uma palestra em sua escola.
+        </p>
+        <a class="link mt-auto pt-5" href={emailCom('Convite para o projeto Pé na Escola')}>Convide o MPM para sua escola</a>
+      </li>
+      <li class="flex flex-col border-t-4 border-uva pt-5">
+        <h3 class="text-xl leading-snug font-bold text-uva">Proponha uma parceria</h3>
+        <p class="mt-2">
+          Empresas, sindicatos e organizações podem somar com o MPM, por exemplo na capacitação e na elaboração de
+          currículos.
+        </p>
+        <a class="link mt-auto pt-5" href={emailCom('Proposta de parceria com o MPM')}>Escrever uma proposta</a>
+      </li>
     </ul>
-
-    <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-3xl bg-papel/70 px-6 py-5">
-      <div class="flex items-center gap-3">
-        <CalendarDays size={26} stroke-width={1.75} aria-hidden="true" class="text-orquidea-escura" />
-        <h3 id="agenda-titulo" class="text-xl font-bold text-uva">Próximos encontros</h3>
-      </div>
-      <p>As datas dos encontros e atividades saem no Instagram do MPM.</p>
-      <div class="flex flex-wrap gap-x-5 gap-y-2">
-        <a class="link" href={site.instagram.perfil}>Ver a agenda no Instagram</a>
-        <a class="link" href={fontes.relatorios.url}>Relatórios mensais</a>
-      </div>
-      <Confirmar id="agenda" class="mt-0" />
-    </div>
 
     <div
       id="contribua"
-      class="reticula mt-8 grid gap-8 rounded-3xl p-6 text-white sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:items-center"
+      class="reticula mt-14 grid gap-8 rounded-3xl p-6 text-white sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:items-center"
     >
       <div>
         <h3 class="cartaz text-[clamp(2.2rem,6vw,3.4rem)]">Contribua com o MPM</h3>
@@ -77,43 +46,12 @@ const caminhos = [
           Nossa luta é árdua! Sobram desafios e faltam recursos. Precisamos da sua ajuda para seguirmos transformando a
           vida de meninas e mulheres.
         </p>
-        <Fonte id="ig-contribua" tema="escuro" class="mt-4" />
       </div>
 
       <div class="rounded-2xl bg-papel p-5 text-tinta sm:p-6">
-        <p class="font-bold text-uva">Doe pelo Pix</p>
-        <p class="mt-1 text-[0.95rem]">Chave ({site.pix.tipo}):</p>
-        <p class="mt-1 font-bold break-all text-uva sm:text-lg" id="chave-pix">{site.pix.chave}</p>
-        <button
-          type="button"
-          class="copiar-pix botao botao-escuro mt-4 hidden"
-          data-chave={site.pix.chave}
-          aria-describedby="chave-pix"
-        >
-          <Copy size={18} aria-hidden="true" />
-          <span>Copiar chave Pix</span>
-        </button>
-        <p class="aviso-pix mt-2 text-sm font-bold text-uva" role="status" aria-live="polite"></p>
-        <Confirmar id="pix-titular" />
+        <p class="text-xl font-bold text-uva">Doe pelo Pix</p>
+        <CopiarPix class="mt-2" />
       </div>
     </div>
   </div>
 </section>
-
-<script>
-  // O botão só aparece se o navegador permitir copiar; sem ele, a chave continua visível para copiar à mão.
-  const botao = document.querySelector<HTMLButtonElement>('.copiar-pix');
-  const aviso = document.querySelector<HTMLElement>('.aviso-pix');
-
-  if (botao && navigator.clipboard) {
-    botao.classList.remove('hidden');
-    botao.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(botao.dataset.chave ?? '');
-        if (aviso) aviso.textContent = 'Chave Pix copiada. Cole no app do seu banco.';
-      } catch {
-        if (aviso) aviso.textContent = 'Não deu para copiar automaticamente. Selecione a chave acima e copie.';
-      }
-    });
-  }
-</script>

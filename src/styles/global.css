@@ -164,6 +164,39 @@
     color: var(--color-uva);
   }
 
+  /* Rótulo curto em caixa alta: cargos, tipos de contato, chapéus de seção. */
+  .rotulo {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  /* Grifo de marca-texto girassol, como nas artes do MPM. Use em poucas palavras. */
+  .grifo {
+    background: linear-gradient(transparent 58%, var(--color-girassol) 58%, var(--color-girassol) 92%, transparent 92%);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Lista com traço girassol no lugar de ícones. */
+  .lista-traco > li {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .lista-traco > li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.78em;
+    width: 0.85rem;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--color-girassol);
+  }
+
   /* Marcação de conteúdo que ainda precisa ser confirmado pelo MPM (só aparece no modo revisão). */
   .pendencia {
     display: inline-flex;

@@ -6,37 +6,29 @@ const telas = [
   { nome: 'desktop', viewport: { width: 1366, height: 860 } },
 ];
 
-const paginas = [
-  { nome: 'início', caminho: './' },
-  { nome: 'nossa história', caminho: './historia/' },
-  { nome: 'preciso de ajuda', caminho: './preciso-de-ajuda/' },
-];
-
 for (const tela of telas) {
-  for (const pagina of paginas) {
-    test.describe(`${pagina.nome}, no ${tela.nome}`, () => {
-      test.use({ viewport: tela.viewport });
+  test.describe(`página inicial, no ${tela.nome}`, () => {
+    test.use({ viewport: tela.viewport });
 
-      test('passa na checagem automática de acessibilidade (WCAG 2.2 AA)', async ({ page }) => {
-        await page.goto(pagina.caminho);
-        const resultado = await new AxeBuilder({ page })
-          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-          .analyze();
-        const problemas = resultado.violations.map(
-          (v) => `${v.id} (${v.nodes.length}x): ${v.help} → ${v.nodes[0]?.target.join(' ')}`,
-        );
-        expect(problemas).toEqual([]);
-      });
-
-      test('não cria rolagem horizontal', async ({ page }) => {
-        await page.goto(pagina.caminho);
-        const sobra = await page.evaluate(
-          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        );
-        expect(sobra).toBeLessThanOrEqual(0);
-      });
+    test('passa na checagem automática de acessibilidade (WCAG 2.2 AA)', async ({ page }) => {
+      await page.goto('./');
+      const resultado = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      const problemas = resultado.violations.map(
+        (v) => `${v.id} (${v.nodes.length}x): ${v.help} → ${v.nodes[0]?.target.join(' ')}`,
+      );
+      expect(problemas).toEqual([]);
     });
-  }
+
+    test('não cria rolagem horizontal', async ({ page }) => {
+      await page.goto('./');
+      const sobra = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(sobra).toBeLessThanOrEqual(0);
+    });
+  });
 }
 
 test.describe('cabeçalho no desktop', () => {
@@ -54,6 +46,26 @@ test.describe('cabeçalho no desktop', () => {
   });
 });
 
+// O MPM pediu que os botões da abertura não cubram ninguém na foto coletiva.
+for (const largura of [1024, 1280, 1366, 1440, 1536, 1920]) {
+  test(`na abertura, os botões não ficam sobre a foto em ${largura} px`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 900 });
+    await page.goto('./');
+    const medidas = await page.evaluate(() => {
+      const botoes = [...document.querySelectorAll('#inicio .botao')].map((b) => b.getBoundingClientRect());
+      const foto = document.querySelector('.foto-coletiva')!.getBoundingClientRect();
+      return { direitaBotoes: Math.max(...botoes.map((b) => b.right)), esquerdaFoto: foto.left };
+    });
+    expect(medidas.direitaBotoes).toBeLessThanOrEqual(medidas.esquerdaFoto);
+  });
+}
+
+test('mostra as seções da página na ordem combinada com o MPM', async ({ page }) => {
+  await page.goto('./');
+  const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((el) => el.id));
+  expect(ids).toEqual(['inicio', 'quem-somos', 'eixos', 'campanha', 'projetos', 'participe', 'agenda', 'ajuda', 'contato']);
+});
+
 test('mostra os quatro eixos de atuação publicados pelo MPM', async ({ page }) => {
   await page.goto('./');
   await expect(page.locator('#eixos h3')).toHaveText([
@@ -64,31 +76,19 @@ test('mostra os quatro eixos de atuação publicados pelo MPM', async ({ page })
   ]);
 });
 
-test('todo registro de fonte externa vem sinalizado na história', async ({ page }) => {
-  await page.goto('./historia/');
-  const externos = page.locator('[data-origem="externa"]');
-  const total = await externos.count();
-  expect(total).toBeGreaterThan(0);
-  for (let i = 0; i < total; i++) {
-    await expect(externos.nth(i).locator('.selo-externa')).toHaveText('Fonte externa');
-  }
-});
-
-test('a régua da página inicial leva ao capítulo da história', async ({ page }) => {
+test('não mostra selos de fonte nem caixas “A confirmar” na página', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('navigation', { name: 'Capítulos da nossa história' }).getByRole('link', { name: /2008/ }).click();
-  await page.waitForURL(/historia\/#capitulo-2008$/);
-  await expect(page.getByRole('heading', { level: 2, name: /Por espaços, leis e direitos/ })).toBeInViewport();
+  await expect(page.locator('main .selo')).toHaveCount(0);
+  await expect(page.locator('main .pendencia')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText('Fonte externa');
 });
 
-test('a história segue a ordem do tempo e mostra os anos sem registro', async ({ page }) => {
-  await page.goto('./historia/');
-  const anos = await page
-    .locator('.marco time')
-    .evaluateAll((els) => els.map((el) => Number(el.getAttribute('datetime')!.slice(0, 4))));
-  expect(anos.length).toBeGreaterThan(10);
-  expect([...anos].sort((a, b) => a - b)).toEqual(anos);
-  await expect(page.getByText(/registros a reunir/).first()).toBeVisible();
+test('mostra a diretoria executiva', async ({ page }) => {
+  await page.goto('./');
+  const diretoria = page.locator('#quem-somos');
+  await expect(diretoria.getByRole('heading', { name: 'Diretoria executiva' })).toBeVisible();
+  await expect(diretoria).toContainText('Presidente');
+  await expect(diretoria).toContainText('Conselho fiscal');
 });
 
 test.describe('menu no celular', () => {
@@ -110,20 +110,23 @@ test.describe('menu no celular', () => {
   });
 });
 
-test('copia a chave Pix', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Copiar chave Pix' }).click();
-  await expect(page.getByText('Chave Pix copiada')).toBeVisible();
-  const copiado = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copiado).toBe('movimentopopulardamulher@gmail.com');
-});
+for (const botao of ['Copiar chave Pix', 'Copiar chave Pix do MPM']) {
+  test(`copia a chave Pix pelo botão “${botao}”`, async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('./');
+    const alvo = page.getByRole('button', { name: botao, exact: true });
+    await alvo.click();
+    await expect(alvo.locator('xpath=..').getByText('Chave Pix copiada')).toBeVisible();
+    const copiado = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copiado).toBe('movimentopopulardamulher@gmail.com');
+  });
+}
 
 test('saída rápida troca a página sem deixar o site no histórico', async ({ page }) => {
   await page.route('https://www.google.com/**', (rota) =>
     rota.fulfill({ contentType: 'text/html', body: '<title>Previsão do tempo</title>' }),
   );
-  await page.goto('./preciso-de-ajuda/');
+  await page.goto('./');
   const historicoAntes = await page.evaluate(() => history.length);
   await page.getByRole('link', { name: 'Sair rápido desta página' }).click();
   await page.waitForURL(/google\.com/);
@@ -134,40 +137,46 @@ test('saída rápida também funciona com Shift três vezes', async ({ page }) =
   await page.route('https://www.google.com/**', (rota) =>
     rota.fulfill({ contentType: 'text/html', body: '<title>Previsão do tempo</title>' }),
   );
-  await page.goto('./preciso-de-ajuda/');
+  await page.goto('./');
   for (let i = 0; i < 3; i++) await page.keyboard.press('Shift');
   await page.waitForURL(/google\.com/);
 });
 
-test('a página de ajuda mostra os canais públicos antes do contato com o MPM', async ({ page }) => {
-  await page.goto('./preciso-de-ajuda/');
-  const titulos = await page.locator('main h2').allTextContents();
-  const servicos = titulos.findIndex((t) => t.includes('Serviços públicos'));
-  const mpm = titulos.findIndex((t) => t.includes('Falar com o MPM'));
-  expect(servicos).toBeGreaterThanOrEqual(0);
-  expect(mpm).toBeGreaterThan(servicos);
-  await expect(page.getByRole('link', { name: 'Ligar 190' })).toBeVisible();
+test('a ajuda mostra o 190 antes dos outros serviços e leva aos contatos do MPM', async ({ page }) => {
+  await page.goto('./');
+  const ajuda = page.locator('#ajuda');
+  const textos = await ajuda.locator('h3').allTextContents();
+  expect(textos[0]).toBe('Emergência ou risco imediato');
+  await expect(ajuda.getByRole('link', { name: 'Ligar 190' })).toBeVisible();
+  await expect(ajuda.getByRole('link', { name: 'De acordo com a Prefeitura de Belo Horizonte' })).toBeVisible();
+  await expect(ajuda.getByRole('link', { name: 'veja nossos contatos' })).toHaveAttribute('href', '#contato');
 });
 
-test('links internos levam a páginas e seções que existem', async ({ page, request }) => {
+test('a seção de contato traz e-mail, Instagram e WhatsApp', async ({ page }) => {
+  await page.goto('./');
+  const contato = page.locator('#contato');
+  await expect(contato.locator('a[href="mailto:movimentopopulardamulher@gmail.com"]')).toBeVisible();
+  await expect(contato.locator('a[href="https://www.instagram.com/mpm_bh/"]')).toBeVisible();
+  await expect(contato.locator('a[href="https://wa.me/5531997206963"]')).toBeVisible();
+});
+
+test('links internos levam a seções que existem', async ({ page, request }) => {
   const faltando: string[] = [];
   const conteudo = new Map<string, string>();
 
-  for (const { caminho } of paginas) {
-    await page.goto(caminho);
-    const links = await page.$$eval('a[href]', (as) => as.map((a) => (a as HTMLAnchorElement).href));
-    for (const link of links) {
-      const url = new URL(link);
-      if (url.origin !== new URL(page.url()).origin || !url.pathname.startsWith('/mpm/')) continue;
-      const endereco = url.origin + url.pathname;
-      if (!conteudo.has(endereco)) {
-        const resposta = await request.get(endereco);
-        conteudo.set(endereco, resposta.ok() ? await resposta.text() : '');
-      }
-      const html = conteudo.get(endereco)!;
-      const id = decodeURIComponent(url.hash.slice(1));
-      if (!html || (id && !html.includes(`id="${id}"`))) faltando.push(`${caminho} → ${url.pathname}${url.hash}`);
+  await page.goto('./');
+  const links = await page.$$eval('a[href]', (as) => as.map((a) => (a as HTMLAnchorElement).href));
+  for (const link of links) {
+    const url = new URL(link);
+    if (url.origin !== new URL(page.url()).origin || !url.pathname.startsWith('/mpm/')) continue;
+    const endereco = url.origin + url.pathname;
+    if (!conteudo.has(endereco)) {
+      const resposta = await request.get(endereco);
+      conteudo.set(endereco, resposta.ok() ? await resposta.text() : '');
     }
+    const html = conteudo.get(endereco)!;
+    const id = decodeURIComponent(url.hash.slice(1));
+    if (!html || (id && !html.includes(`id="${id}"`))) faltando.push(`${url.pathname}${url.hash}`);
   }
   expect([...new Set(faltando)]).toEqual([]);
 });

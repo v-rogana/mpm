@@ -5,21 +5,15 @@ import logo from '../assets/logo-mpm.png';
 import { site } from '../config';
 import { pendencias } from '../data/pendencias';
 
-interface Props {
-  /** Página aberta, para marcar o item do menu. */
-  atual?: 'inicio' | 'historia' | 'ajuda';
-}
-
-const { atual = 'inicio' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 const itens = [
   { href: `${base}#quem-somos`, texto: 'Quem somos' },
-  { href: `${base}historia/`, texto: 'História', pagina: 'historia' },
   { href: `${base}#eixos`, texto: 'Eixos de atuação' },
   { href: `${base}#campanha`, texto: 'Campanha' },
-  { href: `${base}#participe`, texto: 'Faça parte' },
-  { href: `${base}preciso-de-ajuda/`, texto: 'Preciso de ajuda', pagina: 'ajuda' },
+  { href: `${base}#participe`, texto: 'Participe' },
+  { href: `${base}#ajuda`, texto: 'Buscar ajuda' },
+  { href: `${base}#contato`, texto: 'Contato' },
 ];
 
 const totalPendencias = Object.keys(pendencias).length;
@@ -40,9 +34,9 @@ const totalPendencias = Object.keys(pendencias).length;
             </>
           )
         }
-        Há {totalPendencias} pontos marcados com “A confirmar”.{' '}
+        Há {totalPendencias} pontos a confirmar.{' '}
         <a class="font-bold underline" href={`${base}#revisao`}>
-          Ver a lista completa
+          Ver a lista
         </a>
       </p>
     </div>
@@ -76,8 +70,7 @@ const totalPendencias = Object.keys(pendencias).length;
             <li>
               <a
                 href={item.href}
-                aria-current={item.pagina === atual ? 'page' : undefined}
-                class="block rounded-lg px-3 py-2.5 font-bold text-uva no-underline hover:bg-lilas-claro aria-[current=page]:bg-lilas xl:px-2.5 xl:py-2"
+                class="block rounded-lg px-3 py-2.5 font-bold text-uva no-underline hover:bg-lilas-claro xl:px-2.5 xl:py-2"
               >
                 {item.texto}
               </a>

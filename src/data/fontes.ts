@@ -1,9 +1,11 @@
 /**
  * De onde vem cada informação do site.
  *
- * - `mpm`: publicado pelo próprio MPM (Instagram @mpm_bh e materiais do link da bio).
- * - `externa`: veio de outra instituição ou veículo. O site sempre mostra a origem
- *   dessas informações, para deixar claro que não foram publicadas pelo MPM.
+ * - `mpm`: publicado ou confirmado pelo próprio MPM (Instagram @mpm_bh, materiais do link da bio,
+ *   documentos e revisões enviados pelo movimento).
+ * - `externa`: veio de outra instituição ou veículo. Na página, não há selo: o texto nomeia
+ *   a instituição (por exemplo, "De acordo com a Prefeitura de Belo Horizonte").
+ *   A lista completa aparece no fim da página no modo revisão.
  */
 
 export type Fonte = {
@@ -70,19 +72,14 @@ export const fontes = {
   },
   cartilha: {
     tipo: 'mpm',
-    nome: 'Cartilha “Escola, não deixe que o machismo comece aqui!”',
+    nome: 'Cartilha — Escola: não deixe que o machismo comece aqui',
     data: '2025',
     url: 'https://drive.google.com/file/d/1ZAnMoi1QRPEoM-2yhZQG9gD8-alfASG1/view',
   },
   relatorios: {
     tipo: 'mpm',
-    nome: 'Relatórios de atividades mensais',
+    nome: 'Relatórios mensais de atividades',
     url: 'https://drive.google.com/drive/folders/1jDfEKq7Iz-MvemLazJ_qvUI5XoEWUw0X',
-  },
-  'elas-inscricao': {
-    tipo: 'mpm',
-    nome: 'Inscrição no programa Elas Fazem Acontecer',
-    url: 'https://forms.gle/dJNo3pKSQRWwd9FD8',
   },
 
   // Fontes externas (não publicadas pelo MPM)

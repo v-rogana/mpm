@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import militante from '../assets/militante-com-microfone.webp';
 import { site } from '../config';
 import { fontes } from '../data/fontes';
-import Fonte from './Fonte.astro';
 ---
 
 <section id="campanha" class="overflow-hidden bg-uva text-white" aria-labelledby="campanha-titulo">
@@ -20,8 +19,8 @@ import Fonte from './Fonte.astro';
     </div>
 
     <div class="order-1 pb-4 lg:order-2 lg:pb-24">
-      <p class="font-bold text-lilas">Campanha do MPM</p>
-      <h2 id="campanha-titulo" class="mt-2 text-4xl font-extrabold tracking-tight sm:text-6xl sm:leading-[1.02]">
+      <p class="rotulo text-lilas">Campanha do MPM</p>
+      <h2 id="campanha-titulo" class="mt-3 text-4xl font-extrabold tracking-tight sm:text-6xl sm:leading-[1.02]">
         Em BH, Secretaria da Mulher já!
       </h2>
       <div class="mt-6 max-w-[60ch] space-y-4 text-lg">
@@ -36,32 +35,27 @@ import Fonte from './Fonte.astro';
         </p>
       </div>
 
-      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
-        <li class="rounded-2xl bg-white/8 p-5 ring-1 ring-white/20">
-          <p>
-            Em média, <strong class="text-girassol">18 mulheres</strong> moradoras de BH são assassinadas por ano por serem
-            mulheres, segundo dados da Polícia Civil citados pelo MPM.
-          </p>
-          <Fonte id="campanha-apresentacao" rotulo="Apresentação da campanha" tema="escuro" class="mt-3" />
+      <ul class="mt-8 grid gap-6 sm:grid-cols-2">
+        <li class="border-l-4 border-girassol pl-5">
+          Em média, <strong class="text-girassol">18 mulheres</strong> moradoras de BH são assassinadas por ano por serem
+          mulheres, segundo dados da Polícia Civil.
         </li>
-        <li class="rounded-2xl bg-white/8 p-5 ring-1 ring-white/20">
-          <p>
-            Entre as dez maiores cidades do país, BH é a única sem uma secretaria específica para as mulheres, como o MPM
-            apontou na Câmara Municipal.
-          </p>
-          <Fonte id="cmbh-2026-04" tema="escuro" class="mt-3" />
+        <li class="border-l-4 border-girassol pl-5">
+          Entre as dez maiores cidades do país, BH é a única sem uma secretaria específica para as mulheres, como o MPM
+          apontou na Câmara Municipal.
         </li>
       </ul>
 
-      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <a class="botao botao-principal border-girassol" href={fontes['abaixo-assinado'].url}>Assinar o abaixo-assinado</a>
-        <a class="font-bold text-white underline" href={site.instagram.mensagem}>Construir a campanha com a gente</a>
+      <div class="mt-9">
+        <a class="botao botao-principal border-girassol" href={site.instagram.mensagem}>Construa a campanha com a gente</a>
       </div>
-      <p class="mt-4">
-        <a class="text-lilas underline hover:text-white" href={fontes['campanha-apresentacao'].url}>
-          Ler a apresentação completa da campanha (PDF)
+
+      <div class="mt-10 flex flex-col gap-4 border-t border-white/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-lg text-lilas">Quer entender a proposta em detalhes?</p>
+        <a class="botao shrink-0 border-white bg-transparent text-white hover:bg-white/10" href={fontes['campanha-apresentacao'].url}>
+          Leia a apresentação completa da campanha
         </a>
-      </p>
+      </div>
     </div>
   </div>
 </section>

@@ -1,28 +1,92 @@
 ---
-/** Chamada curta para a página de ajuda, no fim da página inicial. */
-import { ArrowRight, Phone } from '@lucide/astro';
-import Fonte from './Fonte.astro';
-
-const paginaAjuda = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}preciso-de-ajuda/`;
+/**
+ * Onde buscar ajuda: primeiro o 190 e os serviços públicos, depois o caminho para falar com o MPM.
+ * Não crie formulário para relatos de violência. Dados em src/data/ajuda.ts.
+ */
+import { Phone } from '@lucide/astro';
+import { canais, emergencia } from '../data/ajuda';
+import { fontes } from '../data/fontes';
+import SaidaRapida from './SaidaRapida.astro';
 ---
 
-<aside id="ajuda" class="border-t-8 border-uva bg-white py-14 sm:py-16" aria-labelledby="ajuda-titulo">
-  <div class="moldura grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-    <div class="max-w-[58ch]">
-      <h2 id="ajuda-titulo" class="text-3xl font-extrabold tracking-tight text-uva sm:text-4xl">Precisa de ajuda?</h2>
-      <p class="mt-4 text-lg">
-        Em emergência, ligue 190. O Ligue 180 orienta e recebe denúncias, de graça, 24 horas por dia. Na página de ajuda
-        estão os serviços de BH e Minas Gerais e como falar com o MPM.
-      </p>
-      <Fonte id="ligue180" class="mt-3" />
+<section id="ajuda" class="border-t-8 border-uva bg-white py-16 sm:py-24" aria-labelledby="ajuda-titulo">
+  <div class="moldura">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-[52ch]">
+        <h2 id="ajuda-titulo" class="text-4xl font-extrabold tracking-tight text-uva sm:text-5xl">Onde buscar ajuda</h2>
+        <p class="mt-4 text-lg">
+          Se você ou alguém que você conhece está em situação de violência, procure um destes serviços públicos.
+        </p>
+      </div>
+      <div class="lg:max-w-[22rem] lg:text-right">
+        <SaidaRapida atalho />
+        <p class="mt-2 text-[0.95rem]">
+          Também funciona apertando Shift três vezes. Se outra pessoa usa este aparelho, apague o histórico depois.
+        </p>
+      </div>
     </div>
-    <div class="flex flex-wrap gap-3 lg:justify-end">
-      <a class="botao botao-principal" href="tel:190"><Phone size={18} aria-hidden="true" />Ligar 190</a>
-      <a class="botao botao-claro" href="tel:180"><Phone size={18} aria-hidden="true" />Ligar 180</a>
-      <a class="botao botao-escuro" href={paginaAjuda}>
-        Ver todos os canais de ajuda
-        <ArrowRight size={18} aria-hidden="true" />
+
+    <div
+      class="mt-10 flex flex-col gap-5 rounded-3xl bg-uva p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8"
+    >
+      <div>
+        <h3 class="rotulo text-girassol">{emergencia.titulo}</h3>
+        <p class="mt-2 font-display text-5xl leading-none font-black sm:text-6xl">190</p>
+        <p class="mt-3 text-lg">{emergencia.texto}</p>
+      </div>
+      <a
+        class="botao botao-principal shrink-0 self-start border-girassol px-7 text-lg sm:self-center"
+        href={`tel:${emergencia.telefone.numero}`}
+      >
+        <Phone size={20} aria-hidden="true" />
+        {emergencia.telefone.exibicao}
       </a>
     </div>
+
+    <ul class="mt-6 grid gap-6 lg:grid-cols-2">
+      {
+        canais.map((canal) => (
+          <li
+            class:list={[
+              'flex flex-col rounded-3xl bg-lilas-claro p-6 ring-1 ring-linha sm:p-7',
+              canal.coluna && 'lg:col-start-2 lg:row-span-2 lg:row-start-1',
+            ]}
+          >
+            <h3 class="rotulo text-orquidea-escura">{canal.titulo}</h3>
+            <p class="mt-2 font-display text-3xl leading-tight font-extrabold text-uva sm:text-4xl">{canal.destaque}</p>
+            <p class="mt-3">{canal.texto}</p>
+            {canal.detalhes && (
+              <dl class="mt-5 divide-y divide-linha border-y border-linha">
+                {canal.detalhes.map((detalhe) => (
+                  <div class="grid gap-1 py-3 sm:grid-cols-[6.5rem_1fr] sm:gap-4">
+                    <dt class="rotulo pt-0.5 text-orquidea-escura">{detalhe.rotulo}</dt>
+                    <dd class="[overflow-wrap:anywhere]">{detalhe.texto}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <div class="mt-auto pt-5">
+              <div class="flex flex-wrap gap-2">
+                {canal.telefones.map((telefone) => (
+                  <a class="botao botao-escuro" href={`tel:${telefone.numero}`}>
+                    <Phone size={18} aria-hidden="true" />
+                    {telefone.exibicao}
+                  </a>
+                ))}
+              </div>
+              <p class="mt-4 text-sm">
+                <a class="underline hover:text-uva" href={fontes[canal.instituicao.fonte].url}>
+                  {canal.instituicao.texto}
+                </a>
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-8 text-lg">
+      Para falar com o MPM, <a class="link" href="#contato">veja nossos contatos</a>.
+    </p>
   </div>
-</aside>
+</section>
